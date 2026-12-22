@@ -1,3 +1,5 @@
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/oswald/index.css";
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import { QueryProvider } from "@/components/providers";

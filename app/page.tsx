@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -55,7 +56,7 @@ export default async function LandingPage() {
       ? "Manage competitions"
       : content.tournaments.cta;
 
-  const { data: tournaments } = await supabase
+  const { data: tournaments, error: directoryError } = await supabase
     .from("tournaments")
     .select("*")
     .neq("status", "DRAFT")
@@ -96,77 +97,25 @@ export default async function LandingPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="md-home flex min-h-dvh flex-col">
       <SiteHeader />
 
       <main className="flex-1">
-        {/* Hero */}
-        <section className="hero-mesh relative overflow-hidden text-white">
-          <div className="absolute inset-0 pitch-grid opacity-[0.18]" aria-hidden />
-          <div className="container relative py-12 sm:py-16 lg:py-24">
-            <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center xl:gap-12">
-              <div className="min-w-0 space-y-6 sm:space-y-7">
-                <Badge
-                  variant="live"
-                  className="max-w-full gap-1.5 whitespace-normal bg-white/10 text-left text-emerald-200 ring-1 ring-emerald-400/30"
-                >
-                  <Sparkles className="h-3 w-3 shrink-0" />
-                  <span className="min-w-0">{content.hero.badge}</span>
-                </Badge>
-
-                <h1 className="text-balance font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
-                  {content.hero.title}
-                  <span className="mt-1 block text-emerald-300">{content.hero.titleAccent}</span>
-                </h1>
-
-                <p className="max-w-xl text-sm leading-relaxed text-white/75 sm:text-base lg:text-lg">
-                  {content.hero.description}
-                </p>
-
-                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="w-full bg-emerald-400 text-emerald-950 hover:bg-emerald-300 sm:w-auto"
-                  >
-                    <Link href={ctaHref}>
-                      {ctaLabel}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="w-full border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white sm:w-auto"
-                  >
-                    <Link href="#tournaments">
-                      <Globe2 className="h-4 w-4" />
-                      {content.hero.secondaryCta}
-                    </Link>
-                  </Button>
-                </div>
-
-                <dl className="grid max-w-sm grid-cols-2 gap-4 border-t border-white/10 pt-6">
-                  <div className="min-w-0">
-                    <dt className="text-[10px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-white/50">
-                      {content.hero.clientsLabel}
-                    </dt>
-                    <dd className="font-display text-2xl font-semibold">{workspaceCount ?? 0}</dd>
-                  </div>
-                  <div className="min-w-0">
-                    <dt className="text-[10px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-white/50">
-                      {content.hero.tournamentsLabel}
-                    </dt>
-                    <dd className="font-display text-2xl font-semibold">{tournamentCount ?? 0}</dd>
-                  </div>
-                </dl>
+        <section className="md-hero">
+          <Image src="/matchday.webp" alt="" priority fill sizes="100vw" unoptimized />
+          <div className="container relative">
+            <div className="md-intro md-enter">
+              <p className="md-kicker">{content.hero.badge}</p>
+              <h1 className="font-display">{content.hero.title}<span>{content.hero.titleAccent}</span></h1>
+              <p className="md-summary">{content.hero.description}</p>
+              <div className="md-actions">
+                <Link href={ctaHref}>{ctaLabel}<ArrowRight size={18} /></Link>
+                <Link href="#tournaments"><Trophy size={17} />{content.hero.secondaryCta}</Link>
               </div>
-
-              <TournamentLoop copy={content.loop} />
             </div>
           </div>
         </section>
+        <TournamentLoop copy={content.loop} />
 
         {/* Tournaments */}
         <section id="tournaments" className="container scroll-mt-20 py-14 sm:py-16">
@@ -190,7 +139,12 @@ export default async function LandingPage() {
             </Button>
           </div>
 
-          {list.length === 0 ? (
+          {directoryError ? (
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-6">
+              <p role="status">The tournament directory is temporarily unavailable.</p>
+              <a href="/#tournaments" className="font-semibold underline">Try again</a>
+            </div>
+          ) : list.length === 0 ? (
             <EmptyState
               icon={<Trophy className="h-5 w-5" />}
               title={content.tournaments.emptyTitle}
@@ -213,7 +167,7 @@ export default async function LandingPage() {
                 const tenant = tenantById.get(tournament.tenant_id);
                 return (
                   <Link key={tournament.id} href={`/${tournament.slug}`} className="group min-w-0">
-                    <Card className="h-full overflow-hidden transition-shadow hover:shadow-md">
+                    <Card className="md-competition h-full overflow-hidden transition-all hover:shadow-lg">
                       <div
                         className="h-1.5 w-full"
                         style={{ backgroundColor: tenant?.primary_color ?? "#10B981" }}
@@ -287,13 +241,13 @@ export default async function LandingPage() {
                 return (
                   <div
                     key={`${index}-${item.title}`}
-                    className="rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/30 sm:p-5"
+                    className="md-feature border-t py-6 pr-6"
                   >
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-emerald-700">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <p className="mt-4 text-sm font-semibold">{item.title}</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    <p className="mt-4 text-lg font-semibold">{item.title}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                       {item.body}
                     </p>
                   </div>
@@ -302,6 +256,13 @@ export default async function LandingPage() {
             </div>
           </div>
         </section>
+
+        {workspaceCount && tournamentCount ? (
+          <div className="container flex flex-wrap justify-center gap-8 pt-10 text-sm text-muted-foreground">
+            <span><strong>{workspaceCount}</strong> {content.hero.clientsLabel}</span>
+            <span><strong>{tournamentCount}</strong> {content.hero.tournamentsLabel}</span>
+          </div>
+        ) : null}
 
         {/* Closing call to action */}
         <section className="container py-14 sm:py-16">

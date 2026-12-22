@@ -76,18 +76,18 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     tagline: "Tournament OS",
   },
   hero: {
-    badge: "From registration to the final whistle",
-    title: "Run the whole tournament.",
-    titleAccent: "Not just the spreadsheet.",
+    badge: "Football tournament management",
+    title: "Your tournament.",
+    titleAccent: "Your matchday.",
     description:
-      "Take entries, verify squads, draw the groups and build every fixture. Referees score from the touchline and your fans follow live scores, tables and brackets from the first matchday to the trophy.",
-    primaryCta: "Create your workspace",
+      "Register teams, schedule fixtures and share live scores with fans. Run your football league or cup from one workspace.",
+    primaryCta: "Get started",
     secondaryCta: "Browse tournaments",
     clientsLabel: "Clients served",
     tournamentsLabel: "Tournaments hosted",
   },
   loop: {
-    title: "One system for every stage of a football tournament.",
+    title: "How it works",
     entries: {
       label: "Entries",
       hint: "Teams enter online and squads are verified.",
@@ -106,8 +106,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
   },
   tournaments: {
-    eyebrow: "Public portal",
-    title: "Competitions open to the public",
+    eyebrow: "Competition directory",
+    title: "Explore tournaments",
     description:
       "Every tournament publishes its own public page — fixtures, live scores, tables, brackets and player leaderboards.",
     cta: "List your tournament",
@@ -124,7 +124,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   features: {
     eyebrow: "Features",
-    title: "Everything football tournament needs",
+    title: "Tools for every matchday",
     description:
       "From the first entry to the final table — one place for organisers, referees, teams and fans.",
     items: [

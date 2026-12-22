@@ -53,7 +53,7 @@ export function PortalNav({ items }: { items: PortalNavItem[] }) {
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-col gap-0.5 px-3">
+    <nav className="flex flex-col gap-1 px-3">
       {items.map((item) => {
         const Icon = ICONS[item.icon];
         const active = item.exact
@@ -64,11 +64,12 @@ export function PortalNav({ items }: { items: PortalNavItem[] }) {
           <Link
             key={item.href}
             href={item.href}
+            aria-current={active ? "page" : undefined}
             className={cn(
-              "group flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+              "group flex items-center gap-2.5 rounded-lg px-3 py-3 text-sm font-medium transition-colors",
               active
-                ? "bg-emerald-400/15 text-emerald-200"
-                : "text-slate-400 hover:bg-white/5 hover:text-white",
+                ? "bg-emerald-300/15 text-emerald-100 shadow-[inset_3px_0_0_#63efbc]"
+                : "text-emerald-50/70 hover:bg-white/5 hover:text-white",
             )}
           >
             <Icon

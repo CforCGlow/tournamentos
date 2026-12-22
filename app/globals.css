@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -12,9 +11,9 @@
     --card-foreground: 162 30% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 162 30% 11%;
-    --primary: 160 84% 39%;
+    --primary: 162 88% 25%;
     --primary-foreground: 0 0% 100%;
-    --primary-deep: 146 50% 32%;
+    --primary-deep: 162 90% 19%;
     --primary-soft: 152 76% 92%;
     --secondary: 200 98% 39%;
     --secondary-foreground: 0 0% 100%;
@@ -39,9 +38,9 @@
     --card-foreground: 150 20% 94%;
     --popover: 200 25% 10%;
     --popover-foreground: 150 20% 94%;
-    --primary: 160 84% 42%;
-    --primary-foreground: 0 0% 100%;
-    --primary-deep: 152 60% 36%;
+    --primary: 158 75% 55%;
+    --primary-foreground: 165 80% 8%;
+    --primary-deep: 158 75% 68%;
     --primary-soft: 160 40% 16%;
     --secondary: 200 98% 45%;
     --secondary-foreground: 0 0% 100%;
@@ -79,7 +78,7 @@
 
 @layer components {
   .font-display {
-    font-family: "Oswald", "Inter", system-ui, sans-serif;
+    font-family: "Oswald Variable", "Inter Variable", system-ui, sans-serif;
     letter-spacing: 0.01em;
   }
 
@@ -271,3 +270,69 @@
   }
 }
 
+/* Matchday public surfaces */
+.md-home .container { max-width: 1280px; padding-inline: clamp(1.15rem,5vw,4rem); }
+.md-hero { position:relative; isolation:isolate; background:#021a1a; color:white; overflow:hidden; }
+.md-hero > img { z-index:-2; object-fit:cover; object-position:72% top; }
+.md-hero::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#001716f5 0%,#001716d9 30%,#00171650 56%,transparent 77%);
+}
+.md-intro { width:57%; padding-block:clamp(4rem,6vw,7rem); }
+.md-kicker { display:flex; align-items:center; gap:12px; color:#d9fff1; font-weight:650; text-transform:uppercase; letter-spacing:.16em; font-size:11px; }
+.md-kicker::before { content:""; width:31px; height:4px; transform:skew(-25deg); background:#ff344e; flex:none; }
+.md-intro h1 { font-size:clamp(2.75rem,5.4vw,5rem); font-weight:700; text-transform:uppercase; line-height:1.1; letter-spacing:-.036em; transform:skewX(-6deg); margin:22px 0 22px 5px; overflow-wrap:anywhere; }
+.md-intro h1 span { display:block; color:#55efb1; }
+.md-summary { color:#d3e5e0; max-width:460px; line-height:1.7; font-size:clamp(.93rem,1.22vw,1.06rem); }
+.md-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+.md-actions a { display:inline-flex; align-items:center; justify-content:center; gap:12px; font-size:14px; font-weight:650; padding:0 22px; min-height:50px; border-radius:8px; transition:background .2s,transform .2s; }
+.md-actions a:first-child { background:#55efb1; color:#02241c; }
+.md-actions a:last-child { background:#021c1955; border:1px solid #fff7; }
+.md-actions a:hover { transform:translateY(-2px); background:#ffffff24; }
+.md-actions a:first-child:hover { background:#9ffbd6; }
+.md-flow { background:#052722; color:white; }
+.md-flow [role=group] { border-bottom:1px solid #ffffff26; }
+.md-flow button { display:flex; align-items:center; justify-content:center; gap:12px; color:#bbd2cd; transition:color .2s,background .2s; }
+.md-flow button:hover { color:white; background:#ffffff0d; }
+.md-flow button[aria-pressed] { font-size:16px; font-weight:600; padding:22px 2px; position:relative; }
+.md-flow button[aria-pressed=true] { color:#66f7bb; background:linear-gradient(0deg,#58ecae16,transparent); }
+.md-flow button[aria-pressed=true]::after { content:""; position:absolute; bottom:-1px; width:100%; height:3px; background:currentColor; }
+.md-flow button[aria-label] { width:34px; height:34px; border-radius:50%; border:1px solid #fff4; }
+.md-feature svg { transition:transform .25s; }
+.md-feature:hover svg { transform:scale(1.15); }
+.md-home h2 { font-size:clamp(1.8rem,3vw,2.6rem); line-height:1.15; }
+.md-sidebar { background:linear-gradient(170deg,#062d27,#041718 67%); }
+.md-auth-art { background:url('/matchday.webp') 76% center / cover; }
+@media (prefers-reduced-motion:no-preference) {
+  .md-enter { animation:md-rise .55s ease-out both; }
+  .md-hero > img { animation:md-focus 1.35s ease-out both; }
+  .md-competition:hover { transform:translateY(-4px); }
+  @keyframes md-rise { from { opacity:0; transform:translateY(10px); } }
+  @keyframes md-focus { from { transform:scale(1.035); } }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .md-home * { transition:none !important; }
+}
+@media (max-width:1000px) {
+  .md-intro { width:62%; }
+  .md-actions a { padding-inline:14px; font-size:13px; }
+  .md-intro h1 { font-size:5.6vw; }
+  .md-summary { max-width:90%; }
+}
+@media (max-width:740px) {
+  .md-hero > img { height:clamp(240px,66vw,330px) !important; object-position:87% center; }
+  .md-hero::before { background:linear-gradient(0deg,#021a1a,transparent 47%); height:clamp(241px,66vw,331px); }
+  .md-intro { width:100%; padding:clamp(222px,62vw,308px) 0 34px; }
+  .md-intro h1 { font-size:clamp(1.9rem,9.1vw,3.4rem); margin-block:14px; }
+  .md-kicker { font-size:9px; letter-spacing:.12em; text-shadow:0 1px 4px #000; }
+  .md-summary { max-width:100%; font-size:14px; }
+  .md-actions { margin-top:22px; gap:8px; }
+  .md-actions a { font-size:12px; padding-inline:10px; gap:6px; min-height:46px; flex:auto; }
+  .md-flow button[aria-pressed] { flex-direction:column; gap:6px; font-size:12px; padding-block:16px; overflow-wrap:anywhere; }
+  .md-flow p { padding-block:3px; font-size:12px; }
+}
+@media (min-width:1520px) {
+  .md-hero > img { object-fit:contain; object-position:center; }
+  .md-hero::before { background:linear-gradient(90deg,#021a1a 0%,#021a1ae6 calc(50% - 370px),transparent 62%,transparent calc(50% + 545px),#021a1a calc(50% + 720px)); }
+}

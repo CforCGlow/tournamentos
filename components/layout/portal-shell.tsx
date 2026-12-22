@@ -31,7 +31,7 @@ export function PortalShell({
 }) {
   return (
     <div className="min-h-dvh bg-surface/50 lg:grid lg:grid-cols-[260px_1fr]">
-      <aside className="hidden border-r border-slate-900 bg-slate-950 text-white lg:flex lg:min-h-dvh lg:flex-col">
+      <aside className="md-sidebar hidden border-r border-emerald-950 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:overflow-y-auto lg:flex-col">
         <div className="flex items-center justify-between gap-2 px-5 py-5">
           <Logo className="bg-white rounded-md px-2 py-1" />
           {notifications}
@@ -105,7 +105,7 @@ export function PortalShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground"
+                  className="whitespace-nowrap rounded-lg border px-3 py-2 hover:border-primary hover:text-primary text-xs font-medium text-muted-foreground"
                 >
                   {item.label}
                 </Link>

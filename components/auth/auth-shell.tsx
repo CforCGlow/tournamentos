@@ -4,10 +4,10 @@ import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 const points = [
-  "One workspace per organiser, isolated at the database level",
+  "Manage team entries and payment approvals",
   "Automated draws, round-robin fixtures and knockout brackets",
-  "Pitch-side referee console that works on a phone in sunlight",
-  "Live public microsite with blinking scores and auto tables",
+  "Record goals and cards from the touchline",
+  "Share live scores and standings with fans",
 ];
 
 export function AuthShell({
@@ -24,8 +24,8 @@ export function AuthShell({
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       <aside className="relative hidden overflow-hidden bg-slate-950 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute inset-0 pitch-stripes opacity-60" aria-hidden />
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-sky-500/10" aria-hidden />
+        <div className="absolute inset-0 md-auth-art" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#021715] via-[#021715]/85 to-transparent" aria-hidden />
 
         <div className="relative p-10">
           <Logo className="bg-white rounded-md px-2 py-1" href="/" />
@@ -33,7 +33,7 @@ export function AuthShell({
 
         <div className="relative max-w-md space-y-6 px-10">
           <h2 className="font-display text-3xl font-semibold leading-tight">
-            The matchday control room for serious organisers.
+            Your matchday starts here.
           </h2>
           <ul className="space-y-3">
             {points.map((point) => (
@@ -74,7 +74,7 @@ export function AuthShell({
               <p className="text-sm text-muted-foreground">{subtitle}</p>
             </div>
             {children}
-            <div className="text-sm text-muted-foreground">{footer}</div>
+            {footer && <div className="text-sm text-muted-foreground">{footer}</div>}
           </div>
         </div>
       </main>
