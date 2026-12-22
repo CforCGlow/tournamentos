@@ -1,5 +1,5 @@
 -- =============================================================================
--- SEU LigaPro SaaS — 0001_initial_schema.sql
+-- SEU Matchday BD SaaS — 0001_initial_schema.sql
 -- Multi-tenant football tournament & league management platform.
 -- Run in Supabase Dashboard -> SQL Editor (or `supabase db push`).
 --

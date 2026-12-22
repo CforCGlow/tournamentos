@@ -1,13 +1,13 @@
 -- ---------------------------------------------------------------------------
--- Demo data: SEU LigaPro
---   * one tenant (seuligapro) owned by the platform admin
---   * SEU LigaPro 2026  — a league that is already being played (4 of 10 games done)
---   * SEU LigaPro Cup 2027 — a knockout cup with registration open
+-- Demo data: SEU Matchday BD
+--   * one tenant (seumatchdaybd) owned by the platform admin
+--   * SEU Matchday BD 2026  — a league that is already being played (4 of 10 games done)
+--   * SEU Matchday BD Cup 2027 — a knockout cup with registration open
 --   * five clubs with crests, 25 players, 10 fixtures, 13 match events
 --
 -- Safe to re-run: inserts are guarded by ON CONFLICT DO NOTHING and the event
 -- block starts by clearing the events it is about to recreate.
--- Delete everything with: delete from public.tenants where slug = 'seuligapro';
+-- Delete everything with: delete from public.tenants where slug = 'seumatchdaybd';
 --
 -- Crests live in the public `logos` bucket under
 --   <tenant_id>/logos/seed-<club>.svg
@@ -16,7 +16,7 @@
 
 -- Tenant -------------------------------------------------------------------
 insert into public.tenants (id, name, slug, primary_color, plan_tier, status, valid_until, max_tournaments)
-values ('11111111-1111-4111-8111-111111111111', 'SEU LigaPro', 'seuligapro', '#10B981', 'basic', 'active', '2099-12-31T23:59:59Z', 500)
+values ('11111111-1111-4111-8111-111111111111', 'SEU Matchday BD', 'seumatchdaybd', '#10B981', 'basic', 'active', '2099-12-31T23:59:59Z', 500)
 on conflict (slug) do nothing;
 
 -- Owner membership (the super admin also gets organiser access) --------------
@@ -35,7 +35,7 @@ insert into public.tournaments (
 values (
   '22222222-2222-4222-8222-222222222222',
   '11111111-1111-4111-8111-111111111111',
-  'SEU LigaPro 2026', 'seu-ligapro-2026', 'LEAGUE', 'ONGOING',
+  'SEU Matchday BD 2026', 'seu-matchdaybd-2026', 'LEAGUE', 'ONGOING',
   date '2026-10-20', date '2026-12-15',
   2400, 8, 5, 18, false,
   'League format: single round robin. Three points for a win, one for a draw. Top side lifts the trophy.'
@@ -61,7 +61,7 @@ insert into public.tournaments (
 values (
   '22222222-2222-4222-8222-222222222223',
   '11111111-1111-4111-8111-111111111111',
-  'SEU LigaPro Cup 2027', 'seu-ligapro-cup-2027', 'KNOCKOUT', 'REGISTRATION_OPEN',
+  'SEU Matchday BD Cup 2027', 'seu-matchdaybd-cup-2027', 'KNOCKOUT', 'REGISTRATION_OPEN',
   date '2027-01-10', date '2027-02-20',
   2400, 16, 5, 18, false,
   'Straight knockout cup. Extra time and penalties decide any tie. Registration closes once 16 clubs have entered or on 31 December 2026.'

@@ -1,4 +1,4 @@
--- SEU LigaPro migration v3: city -> department on teams
+-- SEU Matchday BD migration v3: city -> department on teams
 -- Run AFTER v2. Safe to re-run.
 do $$ begin
   if exists (select 1 from information_schema.columns

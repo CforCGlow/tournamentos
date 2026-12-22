@@ -67,7 +67,7 @@ export default async function SuperAdminPage() {
   return (
     <PortalShell
       nav={SUPERADMIN_NAV}
-      brandName="LigaPro Platform"
+      brandName="Matchday BD Platform"
       brandSubtitle="SuperAdmin"
       userName={ctx.profile.full_name}
       userRole="Platform owner"

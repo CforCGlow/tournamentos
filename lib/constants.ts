@@ -171,7 +171,6 @@ export const FORMATION_LAYOUTS: Record<
 };
 
 export const OFFICIAL_BRAND = {
-  name: "LigaPro",
+  name: "Matchday BD",
   tagline: "Tournament operations, from draw to trophy.",
-  email: "hello@ligapro.app",
 };

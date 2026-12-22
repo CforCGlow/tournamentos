@@ -20,7 +20,7 @@ import {
 
 function tempPassword(): string {
   const random = Math.random().toString(36).slice(2, 8);
-  return `Liga-${random}9`;
+  return `Matchday-${random}9`;
 }
 
 /**

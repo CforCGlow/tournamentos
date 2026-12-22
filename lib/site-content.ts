@@ -71,8 +71,8 @@ export interface SiteContent {
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   brand: {
-    name: "Liga",
-    accent: "Pro",
+    name: "Matchday",
+    accent: "BD",
     tagline: "Tournament OS",
   },
   hero: {
@@ -175,7 +175,7 @@ function asRecord(value: unknown): Record<string, unknown> {
 
 function str(value: unknown, fallback: string, max: number): string {
   if (typeof value !== "string") return fallback;
-  const trimmed = value.replace(/\s+/g, " ").trim();
+  const trimmed = value.replace(/\bLiga\s*Pro\b/gi, "Matchday BD").replace(/\s+/g, " ").trim();
   if (!trimmed) return fallback;
   return trimmed.slice(0, max);
 }
@@ -193,6 +193,10 @@ export function mergeSiteContent(raw: unknown): SiteContent {
   const defaults = DEFAULT_SITE_CONTENT;
   const root = asRecord(raw);
   const brand = asRecord(root.brand);
+  // Upgrade the original split wordmark in saved home.json without writing to storage.
+  if (/^liga(?:\s*pro)?$/i.test(String(brand.name).trim()) && /^(pro)?$/i.test(String(brand.accent ?? "").trim())) {
+    return mergeSiteContent({ ...root, brand: { ...brand, name: defaults.brand.name, accent: defaults.brand.accent } });
+  }
   const hero = asRecord(root.hero);
   const loop = asRecord(root.loop);
   const tournaments = asRecord(root.tournaments);

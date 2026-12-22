@@ -34,7 +34,7 @@ export function explainDbError(error: unknown): string {
       return "You do not have permission to do that. Sign in with the right role and try again.";
     case "42P01":
     case "42703":
-      return "This part of LigaPro is not set up yet. Please contact support so we can finish the setup.";
+      return "This part of Matchday BD is not set up yet. Please contact support so we can finish the setup.";
     default:
       if (message.includes("row-level security")) {
         return "You do not have permission to change that record.";

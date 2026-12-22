@@ -350,7 +350,7 @@ export default async function LandingPage() {
 
       <SiteFooter
         tagline={content.footer.tagline}
-        brandName={`${content.brand.name}${content.brand.accent}`}
+        brandName={`${content.brand.name} ${content.brand.accent}`}
       />
     </div>
   );

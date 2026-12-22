@@ -28,7 +28,7 @@ export function AuthShell({
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-sky-500/10" aria-hidden />
 
         <div className="relative p-10">
-          <Logo className="[&_span]:text-white" href="/" />
+          <Logo className="bg-white rounded-md px-2 py-1" href="/" />
         </div>
 
         <div className="relative max-w-md space-y-6 px-10">
@@ -46,7 +46,7 @@ export function AuthShell({
         </div>
 
         <div className="relative p-10 text-xs text-white/40">
-          <p>© {new Date().getFullYear()} LigaPro. Tournament operations, from draw to trophy.</p>
+          <p>© {new Date().getFullYear()} Matchday BD. Tournament operations, from draw to trophy.</p>
         </div>
       </aside>
 

@@ -140,7 +140,7 @@ export default async function TournamentLayout({
               </Button>
             )}
             <Button asChild size="sm" variant="ghost" className="hidden md:inline-flex">
-              <Link href="/">LigaPro</Link>
+              <Link href="/">Matchday BD</Link>
             </Button>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default async function TournamentLayout({
           <div className="space-y-3">
             <p className="font-display text-base font-semibold">{tournament.name}</p>
             <p className="text-sm text-muted-foreground">
-              {TOURNAMENT_FORMATS[tournament.format]} organised by {tenant?.name ?? "LigaPro"}.
+              {TOURNAMENT_FORMATS[tournament.format]} organised by {tenant?.name ?? "Matchday BD"}.
             </p>
             <div className="flex flex-wrap gap-1.5">
               <Badge variant="neutral">
@@ -218,7 +218,7 @@ export default async function TournamentLayout({
               </li>
               <li>
                 <Link className="hover:text-foreground" href="/">
-                  LigaPro platform
+                  Matchday BD platform
                 </Link>
               </li>
             </ul>
@@ -228,11 +228,11 @@ export default async function TournamentLayout({
         <div className="border-t">
           <div className="container flex flex-col items-center justify-between gap-2 py-4 text-[11px] text-muted-foreground sm:flex-row">
             <p>
-              © {new Date().getFullYear()} {tenant?.name ?? "LigaPro"}. Results are official once
+              © {new Date().getFullYear()} {tenant?.name ?? "Matchday BD"}. Results are official once
               the referee signs off.
             </p>
             <Link href="/" className="inline-flex items-center gap-1 hover:text-foreground">
-              Powered by LigaPro <ArrowUpRight className="h-3 w-3" />
+              Powered by Matchday BD <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>
         </div>

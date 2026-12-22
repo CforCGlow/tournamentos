@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const STORAGE_KEY = "ligapro-theme";
+const STORAGE_KEY = "matchday-bd-theme";
 
 function activeTheme(): "light" | "dark" {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";

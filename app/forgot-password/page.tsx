@@ -8,7 +8,7 @@ export default function ForgotPasswordPage() {
   return (
     <AuthShell
       title="Reset your password"
-      subtitle="Enter the email on your LigaPro account and we will send a secure link."
+      subtitle="Enter the email on your Matchday BD account and we will send a secure link."
       footer={
         <p>
           Links expire after one hour. If nothing arrives, check spam or ask your

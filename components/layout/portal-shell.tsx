@@ -33,7 +33,7 @@ export function PortalShell({
     <div className="min-h-dvh bg-surface/50 lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="hidden border-r border-slate-900 bg-slate-950 text-white lg:flex lg:min-h-dvh lg:flex-col">
         <div className="flex items-center justify-between gap-2 px-5 py-5">
-          <Logo className="[&_span]:text-white" />
+          <Logo className="bg-white rounded-md px-2 py-1" />
           {notifications}
         </div>
 

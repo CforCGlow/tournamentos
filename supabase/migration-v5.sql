@@ -1,4 +1,4 @@
--- SEU LigaPro migration v5: match_no on matches
+-- SEU Matchday BD migration v5: match_no on matches
 -- Run AFTER v4. Safe to re-run.
 alter table matches add column if not exists match_no int;
 

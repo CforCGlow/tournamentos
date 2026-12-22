@@ -53,13 +53,13 @@ export default async function SuspendedPage({
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>Your fixtures, squads and results are safe — nothing is deleted.</li>
             <li>Once the platform owner reactivates the workspace, access returns instantly.</li>
-            <li>Contact the LigaPro support desk if you need it restored sooner.</li>
+            <li>Contact the Matchday BD support desk if you need it restored sooner.</li>
           </ul>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
           <Button asChild variant="outline">
-            <Link href="/">Back to LigaPro</Link>
+            <Link href="/">Back to Matchday BD</Link>
           </Button>
           <Button asChild>
             <Link href="/portal">Check my account</Link>

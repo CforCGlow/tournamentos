@@ -20,7 +20,7 @@ export default async function LoginPage({
       subtitle="Sign in to your organiser, manager or referee workspace."
       footer={
         <>
-          New to LigaPro?{" "}
+          New to Matchday BD?{" "}
           <Link href="/register" className="font-semibold text-primary hover:underline">
             Create a free account
           </Link>
