@@ -9,11 +9,7 @@ import type {
 } from "@/lib/database.types";
 
 /**
- * Billing is not part of the product yet: every workspace runs the full
- * platform for free. The columns still exist in Postgres so subscriptions can
- * be layered on later without a migration of live competition data, so new
- * workspaces are created with a generous allowance and an effectively
- * perpetual access date instead of a trial window.
+ * Workspace access is independent of organiser subscription fees.
  */
 export const WORKSPACE_ACCESS = {
   planTier: "basic",

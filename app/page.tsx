@@ -1,3 +1,5 @@
+import { PlanCards } from "@/components/plan-cards";
+import { getFees } from "@/lib/subscriptions";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -39,7 +41,7 @@ const FEATURE_ICONS: LucideIcon[] = [
 
 export default async function LandingPage() {
   const supabase = await createClient();
-  const [{ profile }, content] = await Promise.all([getSession(), getSiteContent()]);
+  const [{ profile }, content, fees] = await Promise.all([getSession(), getSiteContent(), getFees()]);
 
   // Signed-in operators should never be pushed back through sign-up: the CTA
   // follows their role instead of always pointing at /register.
@@ -221,6 +223,14 @@ export default async function LandingPage() {
         </section>
 
         {/* Features */}
+        {fees && (
+          <section id="pricing" className="container scroll-mt-20 border-t py-14 sm:py-16">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">For organisers</p>
+            <h2 className="mb-6 mt-2 font-display text-3xl font-semibold sm:text-4xl">Workspace plans</h2>
+            <PlanCards fees={fees} />
+          </section>
+        )}
+
         <section id="features" className="scroll-mt-20 border-t bg-surface/50 py-14 sm:py-16">
           <div className="container">
             <div className="max-w-2xl">

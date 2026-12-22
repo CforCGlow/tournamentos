@@ -1,3 +1,4 @@
+import { getFees } from "@/lib/subscriptions";
 import Link from "next/link";
 import { LogIn, LayoutDashboard } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
@@ -7,7 +8,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 
 export async function SiteHeader() {
-  const { profile } = await getSession();
+  const [{ profile }, fees] = await Promise.all([getSession(), getFees()]);
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
@@ -22,6 +23,7 @@ export async function SiteHeader() {
             <Link className="transition-colors hover:text-foreground" href="/#features">
               Features
             </Link>
+            {fees && <Link href="/#pricing" className="hover:text-primary">Pricing</Link>}
           </nav>
         </div>
 

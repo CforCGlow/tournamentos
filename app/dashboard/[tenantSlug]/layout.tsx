@@ -29,6 +29,7 @@ export default async function TenantDashboardLayout({
       nav={[
         { href: base, label: "Overview", icon: "dashboard", exact: true },
         { href: `${base}/tournaments`, label: "Tournaments", icon: "trophy" },
+        { href: `${base}/subscription`, label: "Subscription", icon: "wallet" },
         { href: `${base}/referees`, label: "Referees & staff", icon: "flag" },
       ]}
       brandName={ctx.tenant.name}
