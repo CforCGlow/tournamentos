@@ -70,7 +70,7 @@ export default async function DashboardOverview({
     <div>
       <FlashMessage flash={query.flash} error={query.error} />
 
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="board-heading mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             Organiser workspace
@@ -90,7 +90,7 @@ export default async function DashboardOverview({
         </Button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="metrics grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard
           label="Tournaments"
           value={tournaments?.length ?? 0}

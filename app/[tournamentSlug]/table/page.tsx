@@ -82,7 +82,7 @@ export default async function PublicTablePage({
   return (
     <div className="container py-8">
       <BackLink href={`/${tournament.slug}`} label="Back to tournament" />
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="board-heading flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             Standings

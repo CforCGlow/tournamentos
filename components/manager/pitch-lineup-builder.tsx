@@ -186,14 +186,15 @@ export function PitchLineupBuilder({
           style={{
             aspectRatio: "3 / 4",
             background:
-              "repeating-linear-gradient(0deg, #15803d 0px, #15803d 34px, #16a34a 34px, #16a34a 68px)",
+              "repeating-linear-gradient(0deg, #036143 0%, #036143 8.33%, #08724d 8.33%, #08724d 16.66%)",
           }}
         >
           <div className="pointer-events-none absolute inset-3 rounded-sm border-2 border-white/60" />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[22%] w-[22%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/60" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[22%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/60" />
           <div className="pointer-events-none absolute left-1/2 top-3 h-[12%] w-[52%] -translate-x-1/2 border-2 border-t-0 border-white/60" />
           <div className="pointer-events-none absolute bottom-3 left-1/2 h-[12%] w-[52%] -translate-x-1/2 border-2 border-b-0 border-white/60" />
 
+          <div aria-hidden className="pointer-events-none absolute inset-x-3 top-1/2 border-t-2 border-white/60" />
           {layout.map((slot, index) => {
             const playerId = assignments[index];
             const player = playerId ? playerById.get(playerId) : undefined;

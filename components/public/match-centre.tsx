@@ -204,7 +204,7 @@ export function MatchCentre({
   return (
     <div className="space-y-5">
       <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-slate-950 px-4 py-2.5 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-[#04221e] px-4 py-2.5 text-white">
           <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em]">
             {live ? (
               <>
@@ -222,7 +222,7 @@ export function MatchCentre({
           </span>
         </div>
 
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-6 sm:gap-6 sm:px-6">
+        <div className="score-stage grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 py-6 sm:gap-6 sm:px-6">
           <div className="flex min-w-0 flex-col items-center gap-2 text-center sm:flex-row sm:text-left">
             <Crest
               name={homeName}
@@ -265,7 +265,7 @@ export function MatchCentre({
               <LiveClock
                 matchId={match.id}
                 initial={initialClock}
-                className="text-emerald-600"
+                className="text-emerald-300"
               />
             </div>
             {finished ? (

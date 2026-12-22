@@ -30,9 +30,9 @@ export function PortalShell({
   notifications?: React.ReactNode;
 }) {
   return (
-    <div className="min-h-dvh bg-surface/50 lg:grid lg:grid-cols-[260px_1fr]">
+    <div className="workspace min-h-dvh bg-surface lg:grid lg:grid-cols-[254px_minmax(0,1fr)]">
       <aside className="md-sidebar hidden border-r border-emerald-950 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:overflow-y-auto lg:flex-col">
-        <div className="flex items-center justify-between gap-2 px-5 py-5">
+        <div className="flex items-center justify-between gap-2 px-4 py-5">
           <Logo className="bg-white rounded-md px-2 py-1" />
           {notifications}
         </div>
@@ -99,23 +99,16 @@ export function PortalShell({
               </form>
             </div>
           </div>
-          <div className="overflow-x-auto pb-2 scrollbar-none">
-            <div className="flex gap-1 px-3">
-              {nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="whitespace-nowrap rounded-lg border px-3 py-2 hover:border-primary hover:text-primary text-xs font-medium text-muted-foreground"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+          <div className="flex min-w-0 items-center gap-2 px-3 pb-2">
+            <PortalNav items={nav} mobile />
+            {publicHref && <Link href={publicHref} aria-label="Public site" className="shrink-0 rounded-md border p-2">
+              <ArrowUpRight size={17} />
+            </Link>}
           </div>
         </header>
 
         {banner}
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="workspace-main mx-auto w-full min-w-0 max-w-[1550px] flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );

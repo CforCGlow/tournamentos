@@ -91,11 +91,11 @@ export default async function TournamentLayout({
   const accent = tenant?.primary_color ?? "#10B981";
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface/40">
+    <div className="fan-site flex min-h-dvh flex-col bg-surface">
       <div className="h-1 w-full" style={{ backgroundColor: accent }} aria-hidden />
 
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-        <div className="container grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
+        <div className="container grid h-16 grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4">
           <Link href={base} className="flex min-w-0 items-center gap-3">
             {tenant?.logo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -127,9 +127,9 @@ export default async function TournamentLayout({
           <div className="flex items-center justify-end gap-2">
             <ThemeToggle className="text-muted-foreground" />
             {registrationOpen ? (
-              <Button asChild size="sm" className="hidden sm:inline-flex">
+              <Button asChild size="sm" className="inline-flex">
                 <Link href={`${base}/register`}>
-                  <Trophy className="h-4 w-4" /> Register team
+                  <Trophy className="hidden h-4 w-4 sm:block" /> Register team
                 </Link>
               </Button>
             ) : (
@@ -139,7 +139,7 @@ export default async function TournamentLayout({
                 </Link>
               </Button>
             )}
-            <Button asChild size="sm" variant="ghost" className="hidden md:inline-flex">
+            <Button asChild size="sm" variant="ghost" className="hidden xl:inline-flex">
               <Link href="/">Matchday BD</Link>
             </Button>
           </div>

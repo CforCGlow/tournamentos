@@ -1,3 +1,4 @@
+import { SearchGrid } from "@/components/ui/search-grid";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/layout/back-link";
@@ -63,7 +64,7 @@ export default async function PublicTeamsPage({
   return (
     <div className="container py-8">
       <BackLink href={`/${tournament.slug}`} label="Back to tournament" />
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="board-heading flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             The clubs
@@ -97,7 +98,7 @@ export default async function PublicTeamsPage({
           </CardContent>
         </Card>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <SearchGrid noun="teams" labels={teamRows.map(team => team.name + " " + team.short_name)} className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {teamRows.map((team) => {
             const stage = team.stage_id ? stageById.get(team.stage_id) : null;
             const standing = standingByTeam.get(team.id);
@@ -187,7 +188,7 @@ export default async function PublicTeamsPage({
               </Link>
             );
           })}
-        </div>
+        </SearchGrid>
       )}
     </div>
   );

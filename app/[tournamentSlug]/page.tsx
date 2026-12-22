@@ -186,7 +186,7 @@ export default async function TournamentHomePage({
     <div>
       <LiveMatchRefresher tournamentId={tournament.id} />
       {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-950 text-white">
+      <section className="competition-hero relative overflow-hidden bg-slate-950 text-white">
         {tournament.banner_url ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -199,7 +199,7 @@ export default async function TournamentHomePage({
           </>
         ) : (
           <>
-            <div className="absolute inset-0 pitch-stripes opacity-30" aria-hidden />
+            <div className="stadium absolute inset-0" aria-hidden />
             <div
               className="absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
               style={{ backgroundColor: tenant?.primary_color ?? "#10B981" }}
@@ -209,7 +209,7 @@ export default async function TournamentHomePage({
         )}
 
         <div className="container relative py-12 lg:py-16">
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <TournamentStatusBadge status={tournament.status} />

@@ -1,3 +1,4 @@
+import { SearchGrid } from "@/components/ui/search-grid";
 import Link from "next/link";
 import { ArrowUpRight, CalendarClock, Trophy, Users } from "lucide-react";
 import { requireTenant } from "@/lib/auth";
@@ -78,7 +79,7 @@ export default async function TournamentsPage({
           }
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <SearchGrid noun="tournaments" labels={(tournaments ?? []).map(t => t.name + " " + t.slug)} className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {(tournaments ?? []).map((tournament) => (
             <Card key={tournament.id} className="flex h-full flex-col">
               <CardContent className="flex flex-1 flex-col gap-4 p-5">
@@ -132,7 +133,7 @@ export default async function TournamentsPage({
               </CardContent>
             </Card>
           ))}
-        </div>
+        </SearchGrid>
       )}
     </div>
   );

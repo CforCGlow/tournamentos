@@ -193,13 +193,13 @@ export default async function RefereeHomePage() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="board-heading mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-            Matchday
+            Referee console
           </p>
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">
-            Hello, {ctx.profile.full_name.split(" ")[0]}
+            My fixtures
           </h1>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             {live.length
@@ -215,7 +215,7 @@ export default async function RefereeHomePage() {
         </Badge>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="metrics grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard
           label="Live now"
           value={live.length}

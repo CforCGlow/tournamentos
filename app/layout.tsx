@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import { QueryProvider } from "@/components/providers";
 import "./globals.css";
+import "./matchday.css";
 
 const siteUrl = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`

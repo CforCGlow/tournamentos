@@ -29,8 +29,8 @@ export default async function SuspendedPage({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-8 bg-surface px-6 py-16">
-      <Logo />
+    <div className="stadium flex min-h-dvh flex-col items-center justify-center gap-8 bg-surface px-6 py-16">
+      <Logo className="rounded-md bg-white px-3 py-2"/>
 
       <div className="w-full max-w-lg space-y-5 rounded-xl border bg-card p-8 text-center shadow-sm">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-700">
