@@ -46,7 +46,7 @@
 :is(.fan-site,.workspace) :is(input:not([type=checkbox],[type=radio],[type=color],[type=hidden]),select,textarea):focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:2px; }
 .fan-site .container { max-width:1280px; padding-inline:clamp(16px,4vw,50px); }
 .fan-site header { box-shadow:0 2px 14px #051a1210; }
-.fan-site main .competition-hero h1 { font-size:clamp(2.5rem,3.95vw,3.65rem); text-transform:uppercase; transform:skew(-5deg); padding-left:5px; line-height:1.06; }
+.fan-site main .competition-hero h1 { font-size:clamp(2.5rem,3.95vw,3.65rem); text-transform:uppercase; overflow-wrap:anywhere; line-height:1.06; }
 .fan-site .competition-hero .stadium { background-position:center; }
 .fan-site .bracket-tie { border-left:4px solid hsl(var(--primary)); }
 .fan-site .bracket-tie.border-amber-300 { border-left-color:#d09925; }
@@ -207,11 +207,22 @@
 }
 @media (min-width:680px) and (max-width:1023px) {
   .competition-feed { grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); }
+  .competition-feed:has(> :nth-child(3)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .competition-feed > :nth-child(3) { grid-column:1/-1; }
 }
 @media (max-width:679px) {
   .competition-feed { gap:12px; }
   .competition-feed .md-panel > div:first-child { padding:12px 14px 8px; }
   .competition-feed .md-panel > div:last-child { padding-bottom:14px; }
-  .fan-site .competition-hero h1 { font-size:clamp(1.7rem,7.4vw,2.65rem); }
+  .fan-site main .competition-hero h1 { font-size:clamp(2rem,9vw,2.65rem); }
+  .competition-shortcuts > a { padding:10px; gap:8px; }
+  .competition-shortcuts > a:nth-child(5) { grid-column:1/-1; }
+  .competition-feed .md-panel > div:last-child { padding-inline:14px; }
+}
+
+@media (min-width:680px) and (max-width:767px) {
+  .competition-shortcuts > a:nth-child(5) { grid-column:1/-1; }
+}
+@media (min-width:768px) and (max-width:1023px) {
+  .competition-shortcuts > a { padding-inline:10px; gap:8px; }
 }

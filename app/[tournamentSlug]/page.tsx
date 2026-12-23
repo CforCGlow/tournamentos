@@ -214,8 +214,8 @@ export default async function TournamentHomePage({
         )}
 
         <div className="container relative py-6 sm:py-9 lg:py-11">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:items-center lg:gap-8">
-            <div>
+          <div className="competition-intro grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-8">
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 {registration && !open ? <Badge variant="dark">Registration full</Badge> : <TournamentStatusBadge status={tournament.status} />}
                 <Badge variant="dark">{TOURNAMENT_FORMATS[tournament.format]}</Badge>
@@ -266,9 +266,8 @@ export default async function TournamentHomePage({
               </div>
             </div>
 
-            <div className="relative">
-              <div className="absolute inset-0 rounded-3xl bg-emerald-400/10 blur-2xl" aria-hidden />
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-950/80 shadow-xl">
+            <div className={featured?.status === "SCHEDULED" ? "min-w-0 lg:self-stretch" : "min-w-0"}>
+              <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/90 shadow-xl">
                 <div className="flex items-center justify-between gap-2 border-b border-white/15 px-4 py-3 sm:px-5">
                   <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
                     <Radio className="h-3.5 w-3.5 text-emerald-300" />
@@ -292,20 +291,20 @@ export default async function TournamentHomePage({
                 </div>
 
                 {featured ? (
-                  <div className="space-y-4 p-4 sm:p-5">
+                  <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:px-5">
                     <p className="truncate text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
                       {featured.round_name}
                     </p>
 
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex flex-1 flex-col items-center gap-2 text-center">
+                    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                      <div className="flex min-w-0 flex-col items-center gap-2 text-center">
                         <Crest
                           name={featuredHome?.name ?? "To be decided"}
                           logoUrl={featuredHome?.logo_url}
                           color={featuredHome?.home_kit_color ?? "#475569"}
                           size="lg"
                         />
-                        <span className="line-clamp-1 text-sm font-semibold">
+                        <span className="max-w-full truncate text-sm font-semibold">
                           {featuredHome?.short_name ?? "TBD"}
                         </span>
                       </div>
@@ -348,28 +347,22 @@ export default async function TournamentHomePage({
                         )}
                       </div>
 
-                      <div className="flex flex-1 flex-col items-center gap-2 text-center">
+                      <div className="flex min-w-0 flex-col items-center gap-2 text-center">
                         <Crest
                           name={featuredAway?.name ?? "To be decided"}
                           logoUrl={featuredAway?.logo_url}
                           color={featuredAway?.home_kit_color ?? "#0284C7"}
                           size="lg"
                         />
-                        <span className="line-clamp-1 text-sm font-semibold">
+                        <span className="max-w-full truncate text-sm font-semibold">
                           {featuredAway?.short_name ?? "TBD"}
                         </span>
                       </div>
                     </div>
 
-                    <div className="space-y-2">
-                      {featuredEvents.length === 0 ? (
-                        <p className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-3 text-center text-xs text-white/80">
-                          {featured.status === "SCHEDULED"
-                            ? "Line-ups and the timeline appear once the referee starts the match."
-                            : "No match events were recorded for this fixture."}
-                        </p>
-                      ) : (
-                        featuredEvents.map((event) => (
+                    {featuredEvents.length > 0 && (
+                      <div className="space-y-2">
+                        {featuredEvents.map((event) => (
                           <div
                             key={event.id}
                             className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2"
@@ -390,11 +383,11 @@ export default async function TournamentHomePage({
                               </span>
                             ) : null}
                           </div>
-                        ))
-                      )}
-                    </div>
+                        ))}
+                      </div>
+                    )}
 
-                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-white/80">
+                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs text-white/80">
                       <span className="flex min-w-0 items-center gap-1.5">
                         <MapPin className="h-3 w-3 shrink-0 text-emerald-300" />
                         <span className="truncate">
@@ -437,7 +430,7 @@ export default async function TournamentHomePage({
 
       {/* Section shortcuts */}
       <div className="container mt-6">
-        <div className={`grid grid-cols-2 gap-3 ${hasBracket ? "sm:grid-cols-5" : "sm:grid-cols-4"}`}>
+        <div className={`competition-shortcuts grid grid-cols-2 gap-3 lg:gap-4 ${hasBracket ? "md:grid-cols-5" : "sm:grid-cols-4"}`}>
           {[
             {
               href: `${base}/matches`,
@@ -548,18 +541,18 @@ export default async function TournamentHomePage({
                         key={match.id}
                         href={`${base}/matches/${match.id}`}
                         title={`${home?.name ?? "TBD"} vs ${away?.name ?? "TBD"} · ${match.round_name}`}
-                        className="flex h-9 items-center gap-2 rounded-md border px-2.5 text-xs transition-colors hover:bg-muted/60"
+                        className="grid min-h-11 grid-cols-[1fr_3rem_1fr_auto] items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors hover:bg-muted/60"
                       >
                         <span className="min-w-0 flex-1 truncate text-right font-medium">
                           {home?.short_name ?? "TBD"}
                         </span>
-                        <span className="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 font-display font-semibold tabular-nums text-white">
+                        <span className="text-center rounded bg-slate-900 px-1.5 py-0.5 font-display font-semibold tabular-nums text-white">
                           {match.home_score}–{match.away_score}
                         </span>
                         <span className="min-w-0 flex-1 truncate font-medium">
                           {away?.short_name ?? "TBD"}
                         </span>
-                        <span className="hidden w-16 shrink-0 text-right text-[10px] tabular-nums text-muted-foreground sm:block">
+                        <span className="text-right text-[11px] tabular-nums text-muted-foreground">
                           {formatDate(match.kickoff_time)}
                         </span>
                       </Link>
@@ -588,18 +581,18 @@ export default async function TournamentHomePage({
                         key={match.id}
                         href={`${base}/matches/${match.id}`}
                         title={`${home?.name ?? "TBD"} vs ${away?.name ?? "TBD"} · ${match.round_name}`}
-                        className="flex h-9 items-center gap-2 rounded-md border px-2.5 text-xs transition-colors hover:bg-muted/60"
+                        className="grid min-h-11 grid-cols-[1fr_3rem_1fr_auto] items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors hover:bg-muted/60"
                       >
                         <span className="min-w-0 flex-1 truncate text-right font-medium">
                           {home?.short_name ?? "TBD"}
                         </span>
-                        <span className="shrink-0 rounded border bg-muted px-1.5 py-0.5 font-display font-semibold tabular-nums">
+                        <span className="text-center rounded border bg-muted px-1.5 py-0.5 font-display font-semibold tabular-nums">
                           {formatTime(match.kickoff_time)}
                         </span>
                         <span className="min-w-0 flex-1 truncate font-medium">
                           {away?.short_name ?? "TBD"}
                         </span>
-                        <span className="hidden w-16 shrink-0 text-right text-[10px] tabular-nums text-muted-foreground sm:block">
+                        <span className="text-right text-[11px] tabular-nums text-muted-foreground">
                           {formatDate(match.kickoff_time)}
                         </span>
                       </Link>
@@ -618,11 +611,11 @@ export default async function TournamentHomePage({
                 </Link>
               </Button>
             </CardHeader>
-            <CardContent className="space-y-2.5 p-5 pt-0">
+            <CardContent className="space-y-2 p-5 pt-0">
               {scored.slice(0, 6).map((player, index) => {
                   const team = teamById.get(player.team_id);
                   return (
-                    <div key={player.id} className="flex items-center gap-2.5">
+                    <div key={player.id} className="flex min-h-11 items-center gap-2.5">
                       <span className="w-4 shrink-0 text-center font-display text-[11px] font-bold text-muted-foreground">
                         {index + 1}
                       </span>
