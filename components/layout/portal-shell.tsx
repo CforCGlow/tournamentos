@@ -86,11 +86,15 @@ export function PortalShell({
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur lg:hidden">
-          <div className="flex items-center justify-between px-4 py-3">
+          <div className="flex items-center justify-between gap-1 px-3 py-2">
             <Logo compact />
-            <div className="flex items-center gap-2">
+            <span className="min-w-0 flex-1 truncate pl-1 font-display text-sm sm:hidden">{brandName}</span>
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
               {notifications}
-              <Badge variant="neutral">{userRole}</Badge>
+              <Badge variant="neutral" className="hidden sm:inline-flex">{userRole}</Badge>
+              {publicHref && <Link href={publicHref} aria-label="Public site" className="grid size-11 place-items-center rounded-lg border">
+                <ArrowUpRight size={18} />
+              </Link>}
               <ThemeToggle className="text-muted-foreground" />
               <form action={signOutAction}>
                 <Button type="submit" variant="ghost" size="icon-sm" title="Sign out" aria-label="Sign out">
@@ -99,13 +103,10 @@ export function PortalShell({
               </form>
             </div>
           </div>
-          <div className="flex min-w-0 items-center gap-2 px-3 pb-2">
-            <PortalNav items={nav} mobile />
-            {publicHref && <Link href={publicHref} aria-label="Public site" className="shrink-0 rounded-md border p-2">
-              <ArrowUpRight size={17} />
-            </Link>}
-          </div>
         </header>
+        <div className="phone-dock lg:hidden">
+          <PortalNav items={nav} mobile />
+        </div>
 
         {banner}
         <main className="workspace-main mx-auto w-full min-w-0 max-w-[1550px] flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-8">{children}</main>

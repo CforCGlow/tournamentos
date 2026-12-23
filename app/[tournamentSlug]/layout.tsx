@@ -145,10 +145,10 @@ export default async function TournamentLayout({
           </div>
         </div>
 
-        <div className="lg:hidden">
-          <PublicNav base={base} variant="mobile" />
-        </div>
       </header>
+      <div className="phone-dock lg:hidden">
+        <PublicNav base={base} variant="mobile" />
+      </div>
 
       <main className="flex-1">{children}</main>
 
