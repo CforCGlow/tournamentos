@@ -34,16 +34,16 @@ function Summary({ plan, price, slug }: { plan: Plan; price: number; slug: strin
 export function PlanPicker({ fees, slug }: { fees: Fees; slug: string }) {
   const [selected,setSelected] = useState(plans.find(p=>fees[p.id])?.id);
   const price = selected && fees[selected];
-  return <div className="grid items-start gap-5 lg:grid-cols-[1.2fr_1fr]">
-    <div className="space-y-3" role="group" aria-label="Choose a plan">
+  return <div className="plan-layout grid items-start gap-5">
+    <div className="grid gap-3" role="group" aria-label="Choose a plan">
       {plans.map(({id,name,detail},i)=>{
         const Icon = [Trophy,CalendarDays,CalendarRange][i]!;
         return <button type="button" key={id} aria-pressed={selected===id} disabled={!fees[id]} onClick={()=>setSelected(id)}
-          className="block w-full rounded-2xl border bg-card p-4 text-left transition hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:ring-1 aria-pressed:ring-primary disabled:cursor-default sm:p-5">
+          className="block w-full rounded-2xl border bg-card p-4 text-left transition enabled:hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:ring-1 aria-pressed:ring-primary disabled:cursor-default sm:p-5 xl:p-6">
           <span className="flex flex-wrap items-center gap-2 font-display text-xl font-semibold"><Icon size={20} className="text-primary"/>{name}
             {selected===id && <CheckCircle2 size={17} className="text-primary"/>}
             <span className="ml-auto text-primary">{fees[id] ? formatMoney(fees[id]) : "Coming soon"}</span></span>
-          <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">{detail}</span>
+          <span className="mt-2 block text-sm xl:text-base leading-relaxed text-muted-foreground">{detail}</span>
         </button>;
       })}
     </div>

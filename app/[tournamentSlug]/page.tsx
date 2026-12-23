@@ -208,8 +208,8 @@ export default async function TournamentHomePage({
           </>
         )}
 
-        <div className="container relative py-12 lg:py-16">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
+        <div className="container relative py-7 sm:py-10 lg:py-14">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-10">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <TournamentStatusBadge status={tournament.status} />
@@ -241,7 +241,7 @@ export default async function TournamentHomePage({
                 {tenant ? <span>Organised by {tenant.name}</span> : null}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3 max-sm:[&>a]:w-full">
                 <Button
                   asChild
                   size="lg"
@@ -278,7 +278,7 @@ export default async function TournamentHomePage({
             </div>
 
             <div className="relative">
-              <div className="absolute -inset-4 rounded-3xl bg-emerald-400/10 blur-2xl" aria-hidden />
+              <div className="absolute inset-0 rounded-3xl bg-emerald-400/10 blur-2xl" aria-hidden />
               <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-950/60 shadow-xl backdrop-blur">
                 <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
                   <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
@@ -422,7 +422,7 @@ export default async function TournamentHomePage({
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-3 p-8 text-center">
+                  <div className="space-y-3 p-5 text-center sm:p-8">
                     <Trophy className="mx-auto h-8 w-8 text-white/30" />
                     <p className="font-display text-lg font-semibold">Fixtures are on the way</p>
                     <p className="text-xs leading-relaxed text-white/50">
@@ -506,9 +506,8 @@ export default async function TournamentHomePage({
         </div>
       </div>
 
-      <div className="container mt-6 grid items-start gap-5 pb-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-5">
-          <div className="grid gap-5 sm:grid-cols-2">
+      <div className="container mt-5 grid gap-5 pb-8">
+        <div className="competition-feed grid gap-4 lg:grid-cols-3">
             <Card>
               <CardHeader className="flex-row items-center justify-between gap-3 p-5 pb-3">
                 <CardTitle className="flex items-center gap-2 text-sm">
@@ -522,7 +521,7 @@ export default async function TournamentHomePage({
               </CardHeader>
               <CardContent className="space-y-2 p-5 pt-0">
                 {completed.length === 0 ? (
-                  <p className="flex h-40 items-center justify-center px-4 text-center text-xs text-muted-foreground">
+                  <p className="flex min-h-16 items-center justify-center rounded-xl bg-muted/50 p-3 text-center text-sm text-muted-foreground">
                     No results yet — the first whistle is still to come.
                   </p>
                 ) : (
@@ -568,7 +567,7 @@ export default async function TournamentHomePage({
               </CardHeader>
               <CardContent className="space-y-2 p-5 pt-0">
                 {upcoming.length === 0 ? (
-                  <p className="flex h-40 items-center justify-center px-4 text-center text-xs text-muted-foreground">
+                  <p className="flex min-h-16 items-center justify-center rounded-xl bg-muted/50 p-3 text-center text-sm text-muted-foreground">
                     No scheduled fixtures.
                   </p>
                 ) : (
@@ -600,8 +599,60 @@ export default async function TournamentHomePage({
                 )}
               </CardContent>
             </Card>
-          </div>
+          <Card>
+            <CardHeader className="flex-row items-center justify-between gap-3 p-5 pb-3">
+              <CardTitle className="flex items-center gap-2 text-sm">
+                <Flame className="h-4 w-4 shrink-0 text-rose-500" /> Golden boot
+              </CardTitle>
+              <Button asChild size="sm" variant="ghost" className="shrink-0">
+                <Link href={`${base}/stats`}>
+                  Stats <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </CardHeader>
+            <CardContent className="space-y-2.5 p-5 pt-0">
+              {scored.length === 0 ? (
+                <p className="flex min-h-16 items-center justify-center rounded-xl bg-muted/50 p-3 text-center text-sm text-muted-foreground">
+                  Goals appear here once the referee logs them.
+                </p>
+              ) : (
+                scored.slice(0, 6).map((player, index) => {
+                  const team = teamById.get(player.team_id);
+                  return (
+                    <div key={player.id} className="flex items-center gap-2.5">
+                      <span className="w-4 shrink-0 text-center font-display text-[11px] font-bold text-muted-foreground">
+                        {index + 1}
+                      </span>
+                      <Crest
+                        name={team?.name ?? "Team"}
+                        logoUrl={team?.logo_url}
+                        color={team?.home_kit_color ?? "#94A3B8"}
+                        size="sm"
+                        className="h-6 w-6 rounded text-[9px]"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-semibold">{player.full_name}</p>
+                        <p className="truncate text-[10px] text-muted-foreground">
+                          {team?.short_name ?? "Team"} · #{player.jersey_number}
+                        </p>
+                      </div>
+                      <div className="w-10 shrink-0 text-right">
+                        <p className="font-display text-sm font-bold tabular-nums">
+                          {player.goals_count}
+                        </p>
+                        <p className="text-[9px] uppercase tracking-wide text-muted-foreground">
+                          goals
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </CardContent>
+          </Card>
 
+        </div>
+        <div className={groupStage ? "grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : "grid gap-5"}>
           {groupStage ? (
             <Card>
               <CardHeader className="flex-row items-center justify-between gap-3 p-5 pb-3">
@@ -615,7 +666,7 @@ export default async function TournamentHomePage({
                 </Button>
               </CardHeader>
               <CardContent className="overflow-x-auto p-0">
-                <table className="w-full min-w-[26rem] text-xs">
+                <table className="w-full text-xs">
                   <thead>
                     <tr className="border-b bg-muted/40 text-left text-[10px] uppercase tracking-wide text-muted-foreground">
                       <th className="w-7 px-2 py-2">#</th>
@@ -668,62 +719,7 @@ export default async function TournamentHomePage({
               </CardContent>
             </Card>
           ) : null}
-        </div>
-
-        <div className="min-w-0 space-y-5">
-          <Card>
-            <CardHeader className="flex-row items-center justify-between gap-3 p-5 pb-3">
-              <CardTitle className="flex items-center gap-2 text-sm">
-                <Flame className="h-4 w-4 shrink-0 text-rose-500" /> Golden boot
-              </CardTitle>
-              <Button asChild size="sm" variant="ghost" className="shrink-0">
-                <Link href={`${base}/stats`}>
-                  Stats <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </Button>
-            </CardHeader>
-            <CardContent className="space-y-2.5 p-5 pt-0">
-              {scored.length === 0 ? (
-                <p className="flex h-40 items-center justify-center px-4 text-center text-xs text-muted-foreground">
-                  Goals appear here once the referee logs them.
-                </p>
-              ) : (
-                scored.slice(0, 6).map((player, index) => {
-                  const team = teamById.get(player.team_id);
-                  return (
-                    <div key={player.id} className="flex items-center gap-2.5">
-                      <span className="w-4 shrink-0 text-center font-display text-[11px] font-bold text-muted-foreground">
-                        {index + 1}
-                      </span>
-                      <Crest
-                        name={team?.name ?? "Team"}
-                        logoUrl={team?.logo_url}
-                        color={team?.home_kit_color ?? "#94A3B8"}
-                        size="sm"
-                        className="h-6 w-6 rounded text-[9px]"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold">{player.full_name}</p>
-                        <p className="truncate text-[10px] text-muted-foreground">
-                          {team?.short_name ?? "Team"} · #{player.jersey_number}
-                        </p>
-                      </div>
-                      <div className="w-10 shrink-0 text-right">
-                        <p className="font-display text-sm font-bold tabular-nums">
-                          {player.goals_count}
-                        </p>
-                        <p className="text-[9px] uppercase tracking-wide text-muted-foreground">
-                          goals
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
+          <Card className={groupStage ? "competition-facts" : "competition-facts facts-wide"}>
             <CardHeader className="p-5 pb-3">
               <CardTitle className="text-sm">At a glance</CardTitle>
             </CardHeader>
@@ -743,9 +739,11 @@ export default async function TournamentHomePage({
             </CardContent>
           </Card>
 
+        </div>
+
           {tournament.status === "REGISTRATION_OPEN" ? (
             <Card
-              className="border-primary/40 bg-primary-soft/40"
+              className="competition-entry border-primary/40 bg-primary-soft/40"
               style={{ borderColor: tenant?.primary_color ?? undefined }}
             >
               <CardContent className="space-y-3 p-5">
@@ -775,7 +773,6 @@ export default async function TournamentHomePage({
               description="Once entries are approved they appear here and in the draw."
             />
           ) : null}
-        </div>
       </div>
 
       {tournament.rules_md?.trim() ? (

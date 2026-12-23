@@ -9,7 +9,7 @@ export default async function SubscriptionPage({params}:{params:Promise<{tenantS
   const { tenantSlug } = await params;
   const ctx = await requireTenant(tenantSlug);
   const [fees,access] = await Promise.all([getFees(),accessFor(ctx.tenant.id)]);
-  return <>
+  return <div className="mx-auto max-w-6xl">
     <div className="board-heading mb-6">
       <p className="text-xs font-semibold uppercase tracking-widest text-emerald-200">{ctx.tenant.name}</p>
       <h1 className="font-display font-semibold">Choose a subscription</h1>
@@ -19,5 +19,5 @@ export default async function SubscriptionPage({params}:{params:Promise<{tenantS
     {fees ? <PlanPicker fees={fees} slug={tenantSlug} /> : <p role="alert">Unable to load subscription fees.</p>}
     <p className="mt-5 text-sm text-muted-foreground">One payment per workspace. Team entry fees are separate. No automatic renewal.</p>
     <Link className="mt-4 inline-flex font-semibold text-primary" href={`/dashboard/${tenantSlug}`}>Back to workspace</Link>
-  </>;
+  </div>;
 }

@@ -38,8 +38,8 @@ export function PortalShell({
         </div>
 
         <div className="mx-4 mb-4 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-3">
-          <p className="truncate text-sm font-semibold">{brandName}</p>
-          <p className="truncate text-[11px] uppercase tracking-wider text-slate-400">
+          <p className="break-words text-sm font-semibold">{brandName}</p>
+          <p className="text-[11px] uppercase tracking-wider text-slate-400">
             {brandSubtitle}
           </p>
         </div>
@@ -59,27 +59,29 @@ export function PortalShell({
             </Link>
           ) : null}
 
-          <div className="flex items-center gap-2.5 rounded-lg bg-white/[0.04] px-3 py-2.5">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5 rounded-lg bg-white/[0.04] px-3 py-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/20 text-[11px] font-bold text-emerald-200">
               {initials(userName)}
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-semibold">{userName}</p>
-              <p className="truncate text-[10px] uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] uppercase tracking-wider text-slate-400">
                 {userRole}
               </p>
             </div>
+            <div className="col-span-2 flex items-center justify-between border-t border-white/10 pt-2">
             <ThemeToggle className="text-slate-400 hover:bg-white/10 hover:text-white" />
             <form action={signOutAction}>
               <button
                 type="submit"
                 title="Sign out"
                 aria-label="Sign out"
-                className="rounded p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="flex items-center gap-2 rounded p-1.5 text-xs text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
               >
-                <LogOut className="h-4 w-4" />
+                Sign out <LogOut className="h-4 w-4" />
               </button>
             </form>
+            </div>
           </div>
         </div>
       </aside>
