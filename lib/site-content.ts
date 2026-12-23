@@ -80,7 +80,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     title: "Your tournament.",
     titleAccent: "Your matchday.",
     description:
-      "Register teams, schedule fixtures and share live scores with fans. Run your football league or cup from one workspace.",
+      "Manage registrations, fixtures, live scores and standings for your football tournament, all in one place.",
     primaryCta: "Get started",
     secondaryCta: "Browse tournaments",
     clientsLabel: "Clients served",
@@ -197,7 +197,18 @@ export function mergeSiteContent(raw: unknown): SiteContent {
   if (/^liga(?:\s*pro)?$/i.test(String(brand.name).trim()) && /^(pro)?$/i.test(String(brand.accent ?? "").trim())) {
     return mergeSiteContent({ ...root, brand: { ...brand, name: defaults.brand.name, accent: defaults.brand.accent } });
   }
-  const hero = asRecord(root.hero);
+  // Replace only the original shipped lines, leaving personalised copy intact.
+  const hero = { ...asRecord(root.hero) };
+  const legacyHero = {
+    badge: "From registration to the final whistle",
+    title: "Run the whole tournament.",
+    titleAccent: "Not just the spreadsheet.",
+    description: "Take entries, verify squads, draw the groups and build every fixture. Referees score from the touchline and your fans follow live scores, tables and brackets from the first matchday to the trophy.",
+    primaryCta: "Create your workspace",
+  };
+  for (const [key, line] of Object.entries(legacyHero)) {
+    if (str(hero[key], "", MAX_LENGTH.long).toLowerCase() === line.toLowerCase()) delete hero[key];
+  }
   const loop = asRecord(root.loop);
   const tournaments = asRecord(root.tournaments);
   const cta = asRecord(root.cta);

@@ -104,11 +104,11 @@ export default async function LandingPage() {
 
       <main className="flex-1">
         <section className="md-hero">
-          <Image src="/matchday.webp" alt="" priority fill sizes="100vw" unoptimized />
+          <Image src="/matchday.webp" alt="" priority width={1983} height={793} unoptimized />
           <div className="container relative">
             <div className="md-intro md-enter">
               <p className="md-kicker">{content.hero.badge}</p>
-              <h1 className="font-display">{content.hero.title}<span>{content.hero.titleAccent}</span></h1>
+              <h1 className="font-display">{content.hero.title}{" "}<span>{content.hero.titleAccent}</span></h1>
               <p className="md-summary">{content.hero.description}</p>
               <div className="md-actions">
                 <Link href={ctaHref}>{ctaLabel}<ArrowRight size={18} /></Link>

@@ -272,19 +272,31 @@
 
 /* Matchday public surfaces */
 .md-home .container { max-width: 1280px; padding-inline: clamp(1.15rem,5vw,4rem); }
-.md-hero { position:relative; isolation:isolate; background:#021a1a; color:white; overflow:hidden; }
-.md-hero > img { z-index:-2; object-fit:cover; object-position:72% top; }
-.md-hero::before {
-  content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(90deg,#001716f5 0%,#001716d9 30%,#00171650 56%,transparent 77%);
+.md-hero {
+  position:relative; isolation:isolate; overflow:hidden; background:#021a1a; color:white;
+  display:grid; align-items:center; min-height:clamp(420px,min(72svh,51vw),760px);
 }
-.md-intro { width:57%; padding-block:clamp(4rem,6vw,7rem); }
+.md-hero::before, .md-hero::after { content:""; position:absolute; inset:0; pointer-events:none; }
+.md-hero::before {
+  z-index:-3; inset:-32px; background:url('/stadium.webp') center / cover;
+  filter:blur(18px); opacity:.36;
+}
+/* Anchor the player's face to the right column and fade the edges on ultrawide screens. */
+.md-hero > img {
+  position:absolute; z-index:-2; top:0; left:calc(50% + min(25vw,360px));
+  height:100%; width:auto; max-width:none; transform:translateX(-75%);
+  mask-image:linear-gradient(90deg,transparent,black 13%,black 91%,transparent);
+}
+.md-hero::after {
+  z-index:-1; background:linear-gradient(90deg,#001716fa 0%,#001716df 30%,#00171655 56%,transparent 77%);
+}
+.md-intro { width:54%; padding:36px 0; }
 .md-kicker { display:flex; align-items:center; gap:12px; color:#d9fff1; font-weight:650; text-transform:uppercase; letter-spacing:.16em; font-size:11px; }
 .md-kicker::before { content:""; width:31px; height:4px; transform:skew(-25deg); background:#ff344e; flex:none; }
-.md-intro h1 { font-size:clamp(2.75rem,5.4vw,5rem); font-weight:700; text-transform:uppercase; line-height:1.1; letter-spacing:-.036em; transform:skewX(-6deg); margin:22px 0 22px 5px; overflow-wrap:anywhere; }
+.md-intro h1 { font-size:clamp(2.375rem,5.35vw,4rem); font-weight:700; text-transform:uppercase; line-height:1.1; letter-spacing:-.036em; transform:skewX(-6deg); margin:18px 0 18px 6px; overflow-wrap:anywhere; }
 .md-intro h1 span { display:block; color:#55efb1; }
-.md-summary { color:#d3e5e0; max-width:460px; line-height:1.7; font-size:clamp(.93rem,1.22vw,1.06rem); }
-.md-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+.md-summary { color:#d3e5e0; max-width:30rem; line-height:1.55; font-size:clamp(1rem,1.25vw,1.125rem); text-wrap:pretty; }
+.md-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
 .md-actions a { display:inline-flex; align-items:center; justify-content:center; gap:12px; font-size:14px; font-weight:650; padding:0 22px; min-height:50px; border-radius:8px; transition:background .2s,transform .2s; }
 .md-actions a:first-child { background:#55efb1; color:#02241c; }
 .md-actions a:last-child { background:#021c1955; border:1px solid #fff7; }
@@ -308,31 +320,52 @@
   .md-hero > img { animation:md-focus 1.35s ease-out both; }
   .md-competition:hover { transform:translateY(-4px); }
   @keyframes md-rise { from { opacity:0; transform:translateY(10px); } }
-  @keyframes md-focus { from { transform:scale(1.035); } }
+  @keyframes md-focus { from { scale:1.015; } }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
   .md-home * { transition:none !important; }
 }
-@media (max-width:1000px) {
-  .md-intro { width:62%; }
-  .md-actions a { padding-inline:14px; font-size:13px; }
-  .md-intro h1 { font-size:5.6vw; }
-  .md-summary { max-width:90%; }
+@media (min-width:741px) and (max-width:1000px) {
+  .md-intro { width:57%; }
+  .md-actions a { padding-inline:12px; font-size:13px; gap:6px; }
+  .md-summary { max-width:96%; }
+  .md-kicker { font-size:10px; letter-spacing:.11em; }
 }
 @media (max-width:740px) {
-  .md-hero > img { height:clamp(240px,66vw,330px) !important; object-position:87% center; }
-  .md-hero::before { background:linear-gradient(0deg,#021a1a,transparent 47%); height:clamp(241px,66vw,331px); }
-  .md-intro { width:100%; padding:clamp(222px,62vw,308px) 0 34px; }
-  .md-intro h1 { font-size:clamp(1.9rem,9.1vw,3.4rem); margin-block:14px; }
+  .md-hero { --art-height:clamp(166px,min(69vw,34svh),330px); display:block; min-height:0; }
+  .md-hero::before { display:none; }
+  .md-hero > img {
+    left:0; width:100%; height:var(--art-height); transform:none; mask-image:none;
+    object-fit:cover; object-position:87% center;
+  }
+  .md-hero::after {
+    height:calc(var(--art-height) + 1px);
+    background:linear-gradient(0deg,#021a1a 1%,#021a1aa6 12%,transparent 37%);
+  }
+  .md-intro { width:100%; padding:calc(var(--art-height) - 18px) 0 26px; }
+  .md-intro h1 { font-size:clamp(1.85rem,9.4vw,3.35rem); margin-block:12px; }
   .md-kicker { font-size:9px; letter-spacing:.12em; text-shadow:0 1px 4px #000; }
-  .md-summary { max-width:100%; font-size:14px; }
-  .md-actions { margin-top:22px; gap:8px; }
-  .md-actions a { font-size:12px; padding-inline:10px; gap:6px; min-height:46px; flex:auto; }
+  .md-summary { font-size:clamp(.9rem,3.8vw,1rem); }
+  .md-actions { margin-top:18px; gap:8px; }
+  .md-actions a { flex:auto; font-size:13px; padding-inline:10px; gap:6px; min-height:46px; }
   .md-flow button[aria-pressed] { flex-direction:column; gap:6px; font-size:12px; padding-block:16px; overflow-wrap:anywhere; }
   .md-flow p { padding-block:3px; font-size:12px; }
 }
-@media (min-width:1520px) {
-  .md-hero > img { object-fit:contain; object-position:center; }
-  .md-hero::before { background:linear-gradient(90deg,#021a1a 0%,#021a1ae6 calc(50% - 370px),transparent 62%,transparent calc(50% + 545px),#021a1a calc(50% + 720px)); }
+@media (max-width:740px) and (max-height:650px) {
+  .md-intro { padding-bottom:16px; }
+  .md-intro h1 { margin-block:9px; font-size:clamp(1.8rem,9vw,2.25rem); }
+  .md-actions { margin-top:12px; }
+  .md-actions a { min-height:44px; font-size:12px; padding-inline:8px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .md-hero { display:grid; min-height:calc(100svh - 64px); }
+  .md-hero > img { left:77%; height:100%; width:auto; transform:translateX(-75%); }
+  .md-hero::after { height:100%; background:linear-gradient(90deg,#001716fa,#001716bb 40%,transparent 76%); }
+  .md-intro { width:63%; padding:14px 0; }
+  .md-intro h1 { font-size:clamp(1.55rem,4.5vw,2.2rem); margin-block:8px; }
+  .md-summary { font-size:13px; max-width:360px; }
+  .md-actions { gap:6px; margin-top:12px; }
+  .md-actions a { flex:0 1 auto; min-height:44px; padding-inline:8px; font-size:12px; gap:5px; }
+  .md-kicker { font-size:9px; letter-spacing:.08em; }
 }
