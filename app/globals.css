@@ -276,18 +276,14 @@
   position:relative; isolation:isolate; overflow:hidden; background:#021a1a; color:white;
   display:grid; align-items:center; min-height:clamp(420px,min(72svh,51vw),760px);
 }
-.md-hero::before, .md-hero::after { content:""; position:absolute; inset:0; pointer-events:none; }
-.md-hero::before {
-  z-index:-3; inset:-32px; background:url('/stadium.webp') center / cover;
-  filter:blur(18px); opacity:.36;
-}
-/* Anchor the player's face to the right column and fade the edges on ultrawide screens. */
+/* Keep the original photo flush right. Only its dark text-side edge fades. */
 .md-hero > img {
-  position:absolute; z-index:-2; top:0; left:calc(50% + min(25vw,360px));
-  height:100%; width:auto; max-width:none; transform:translateX(-75%);
-  mask-image:linear-gradient(90deg,transparent,black 13%,black 91%,transparent);
+  position:absolute; z-index:-2; top:0; right:0;
+  height:100%; width:auto; max-width:100%; object-fit:cover; object-position:75% center;
+  mask-image:linear-gradient(90deg,transparent,black 22%);
 }
 .md-hero::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
   z-index:-1; background:linear-gradient(90deg,#001716fa 0%,#001716df 30%,#00171655 56%,transparent 77%);
 }
 .md-intro { width:54%; padding:36px 0; }
@@ -334,10 +330,9 @@
 }
 @media (max-width:740px) {
   .md-hero { --art-height:clamp(166px,min(69vw,34svh),330px); display:block; min-height:0; }
-  .md-hero::before { display:none; }
   .md-hero > img {
-    left:0; width:100%; height:var(--art-height); transform:none; mask-image:none;
-    object-fit:cover; object-position:87% center;
+    width:100%; height:var(--art-height); mask-image:none;
+    object-position:87% center;
   }
   .md-hero::after {
     height:calc(var(--art-height) + 1px);
@@ -360,7 +355,7 @@
 }
 @media (orientation:landscape) and (max-height:500px) {
   .md-hero { display:grid; min-height:calc(100svh - 64px); }
-  .md-hero > img { left:77%; height:100%; width:auto; transform:translateX(-75%); }
+  .md-hero > img { height:100%; width:auto; object-position:77% center; }
   .md-hero::after { height:100%; background:linear-gradient(90deg,#001716fa,#001716bb 40%,transparent 76%); }
   .md-intro { width:63%; padding:14px 0; }
   .md-intro h1 { font-size:clamp(1.55rem,4.5vw,2.2rem); margin-block:8px; }
