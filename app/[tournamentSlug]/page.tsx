@@ -20,7 +20,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Crest } from "@/components/ui/crest";
-import { EmptyState } from "@/components/ui/empty-state";
 import { MatchStatusBadge, TournamentStatusBadge } from "@/components/ui/status-badge";
 import { LiveClock } from "@/components/public/live-clock";
 import { LiveMatchRefresher } from "@/components/public/live-match-refresher";
@@ -179,6 +178,12 @@ export default async function TournamentHomePage({
 
   const hasBracket = tournament.format !== "LEAGUE";
 
+  const places = Math.max(0, tournament.max_teams - approvedTeams.length);
+  const registration = tournament.status === "REGISTRATION_OPEN";
+  const open = registration && places > 0;
+  const beforeKickoff = !live.length && !completed.length;
+  const primary = "bg-emerald-300 text-emerald-950 hover:bg-emerald-200";
+  const secondary = "border-white/35 bg-slate-950/25 text-white hover:bg-white/15 hover:text-white";
   const featuredClock =
     featured && featuredIsLive ? await getMatchClock(featured.id) : null;
 
@@ -208,11 +213,11 @@ export default async function TournamentHomePage({
           </>
         )}
 
-        <div className="container relative py-7 sm:py-10 lg:py-14">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-10">
+        <div className="container relative py-6 sm:py-9 lg:py-11">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:items-center lg:gap-8">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <TournamentStatusBadge status={tournament.status} />
+                {registration && !open ? <Badge variant="dark">Registration full</Badge> : <TournamentStatusBadge status={tournament.status} />}
                 <Badge variant="dark">{TOURNAMENT_FORMATS[tournament.format]}</Badge>
                 {live.length ? (
                   <Badge variant="live" className="gap-1.5">
@@ -221,11 +226,11 @@ export default async function TournamentHomePage({
                 ) : null}
               </div>
 
-              <h1 className="mt-4 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+              <h1 className="mt-4 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
                 {tournament.name}
               </h1>
 
-              <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/70">
+              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/90">
                 <span className="flex items-center gap-1.5">
                   <CalendarClock className="h-4 w-4" />
                   {formatDate(tournament.start_date)} — {formatDate(tournament.end_date)}
@@ -238,40 +243,24 @@ export default async function TournamentHomePage({
                   <Wallet className="h-4 w-4" />
                   Entry {formatMoney(tournament.registration_fee)}
                 </span>
-                {tenant ? <span>Organised by {tenant.name}</span> : null}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 max-sm:[&>a]:w-full">
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-emerald-400 text-emerald-950 hover:bg-emerald-300"
-                >
+              {tenant && <p className="mt-2 text-sm text-emerald-50/80">Organised by {tenant.name}</p>}
+              <div className="mt-5 flex flex-wrap gap-3 max-sm:[&>a]:w-full">
+                {open && (
+                  <Button asChild size="lg" className={primary}>
+                    <Link href={`${base}/register`}><Trophy /> Register your team</Link>
+                  </Button>
+                )}
+                <Button asChild size="lg" variant={open ? "outline" : "default"} className={open ? secondary : primary}>
                   <Link href={`${base}/matches`}>
-                    <Radio className="h-4 w-4" /> Follow the action
+                    {live.length ? <Radio /> : <CalendarClock />}
+                    {live.length ? "Follow live" : completed.length ? "Fixtures & results" : "View fixtures"}
                   </Link>
                 </Button>
-                {tournament.status === "REGISTRATION_OPEN" ? (
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-                  >
-                    <Link href={`${base}/register`}>
-                      <Trophy className="h-4 w-4" /> Register your team
-                    </Link>
-                  </Button>
-                ) : (
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-                  >
-                    <Link href={`${base}/table`}>
-                      <Medal className="h-4 w-4" /> View the table
-                    </Link>
+                {!open && (
+                  <Button asChild size="lg" variant="outline" className={secondary}>
+                    <Link href={`${base}/table`}><Medal /> View the table</Link>
                   </Button>
                 )}
               </div>
@@ -279,9 +268,9 @@ export default async function TournamentHomePage({
 
             <div className="relative">
               <div className="absolute inset-0 rounded-3xl bg-emerald-400/10 blur-2xl" aria-hidden />
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-950/60 shadow-xl backdrop-blur">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
-                  <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-950/80 shadow-xl">
+                <div className="flex items-center justify-between gap-2 border-b border-white/15 px-4 py-3 sm:px-5">
+                  <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
                     <Radio className="h-3.5 w-3.5 text-emerald-300" />
                     {featuredIsLive
                       ? "Live match"
@@ -303,8 +292,8 @@ export default async function TournamentHomePage({
                 </div>
 
                 {featured ? (
-                  <div className="space-y-5 p-5">
-                    <p className="truncate text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-white/45">
+                  <div className="space-y-4 p-4 sm:p-5">
+                    <p className="truncate text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
                       {featured.round_name}
                     </p>
 
@@ -351,7 +340,7 @@ export default async function TournamentHomePage({
                             </div>
                             {featured.home_penalties !== null &&
                             featured.away_penalties !== null ? (
-                              <p className="mt-0.5 text-[10px] text-white/45">
+                              <p className="mt-0.5 text-[10px] text-white/80">
                                 {featured.home_penalties}–{featured.away_penalties} on penalties
                               </p>
                             ) : null}
@@ -374,7 +363,7 @@ export default async function TournamentHomePage({
 
                     <div className="space-y-2">
                       {featuredEvents.length === 0 ? (
-                        <p className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-3 text-center text-xs text-white/50">
+                        <p className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-3 text-center text-xs text-white/80">
                           {featured.status === "SCHEDULED"
                             ? "Line-ups and the timeline appear once the referee starts the match."
                             : "No match events were recorded for this fixture."}
@@ -385,7 +374,7 @@ export default async function TournamentHomePage({
                             key={event.id}
                             className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2"
                           >
-                            <span className="w-8 shrink-0 font-display text-xs font-semibold text-white/60">
+                            <span className="w-8 shrink-0 font-display text-xs font-semibold text-white/80">
                               {event.minute}&apos;
                             </span>
                             <span
@@ -396,7 +385,7 @@ export default async function TournamentHomePage({
                               {event.player_name ? ` — ${event.player_name}` : ""}
                             </span>
                             {event.team_short ? (
-                              <span className="ml-auto shrink-0 text-[10px] font-semibold uppercase tracking-wide text-white/35">
+                              <span className="ml-auto shrink-0 text-[10px] font-semibold uppercase tracking-wide text-white/80">
                                 {event.team_short}
                               </span>
                             ) : null}
@@ -405,7 +394,7 @@ export default async function TournamentHomePage({
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-white/45">
+                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-white/80">
                       <span className="flex min-w-0 items-center gap-1.5">
                         <MapPin className="h-3 w-3 shrink-0 text-emerald-300" />
                         <span className="truncate">
@@ -422,19 +411,22 @@ export default async function TournamentHomePage({
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-3 p-5 text-center sm:p-8">
-                    <Trophy className="mx-auto h-8 w-8 text-white/30" />
-                    <p className="font-display text-lg font-semibold">Fixtures are on the way</p>
-                    <p className="text-xs leading-relaxed text-white/50">
-                      The draw has not been published yet. Once it is, the next match will be
-                      shown here.
+                  <div className="space-y-3 p-4 sm:p-5">
+                    <p className="font-display text-xl font-semibold">
+                      {registration ? (open ? pluralize(places, "place") + " available" : "All places filled") : "Awaiting fixtures"}
                     </p>
-                    <Link
-                      href={`${base}/matches`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-emerald-200"
-                    >
-                      Go to fixtures <ArrowRight className="h-3 w-3" />
-                    </Link>
+                    {registration && (
+                      <div className="space-y-2">
+                        <div className="flex justify-between gap-2 text-sm text-emerald-50">
+                          <span>Approved teams</span>
+                          <strong className="tabular-nums">{approvedTeams.length} / {tournament.max_teams}</strong>
+                        </div>
+                        <div className="h-1.5 overflow-hidden rounded-full bg-white/20" aria-hidden>
+                          <div className="h-full rounded-full bg-emerald-300" style={{width: `${100 * approvedTeams.length / Math.max(1, tournament.max_teams)}%`}} />
+                        </div>
+                      </div>
+                    )}
+                    <p className="text-sm leading-relaxed text-slate-200">The first fixture will appear here when the organiser publishes the draw.</p>
                   </div>
                 )}
               </div>
@@ -507,8 +499,36 @@ export default async function TournamentHomePage({
       </div>
 
       <div className="container mt-5 grid gap-5 pb-8">
-        <div className="competition-feed grid gap-4 lg:grid-cols-3">
-            <Card>
+        {open && beforeKickoff && (
+          <section aria-labelledby="entry-guide" className="rounded-2xl border bg-card p-5 sm:p-6">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <h2 id="entry-guide" className="font-display text-2xl font-semibold">How to enter</h2>
+              <Link href={`${base}/register`} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+                Start registration <ArrowRight size={16} />
+              </Link>
+            </div>
+            <ol className="grid gap-5 md:grid-cols-3 md:gap-8">
+              {[
+                ["Team details", "Enter your team name, short code and kit colours."],
+                ["Squad list", `Add ${tournament.min_squad_size}–${tournament.max_squad_size} players with their jersey numbers and required documents.`],
+                ["Organiser review", Number(tournament.registration_fee) > 0
+                  ? `Upload proof of the ${formatMoney(tournament.registration_fee)} entry fee and submit your team for approval.`
+                  : "Submit your squad for approval. There is no entry fee."],
+              ].map(([title, body], index) => (
+                <li key={title} className="flex items-start gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-soft font-display font-semibold text-primary">0{index + 1}</span>
+                  <div>
+                    <h3 className="font-semibold">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {(completed.length > 0 || upcoming.length > 0 || scored.length > 0) && (
+        <div className="competition-feed grid gap-4">
+            {completed.length > 0 && <Card>
               <CardHeader className="flex-row items-center justify-between gap-3 p-5 pb-3">
                 <CardTitle className="flex items-center gap-2 text-sm">
                   <CircleDot className="h-4 w-4 shrink-0 text-primary" /> Latest results
@@ -520,12 +540,7 @@ export default async function TournamentHomePage({
                 </Button>
               </CardHeader>
               <CardContent className="space-y-2 p-5 pt-0">
-                {completed.length === 0 ? (
-                  <p className="flex min-h-16 items-center justify-center rounded-xl bg-muted/50 p-3 text-center text-sm text-muted-foreground">
-                    No results yet — the first whistle is still to come.
-                  </p>
-                ) : (
-                  completed.map((match) => {
+                {completed.map((match) => {
                     const home = match.home_team_id ? teamById.get(match.home_team_id) : null;
                     const away = match.away_team_id ? teamById.get(match.away_team_id) : null;
                     return (
@@ -549,12 +564,11 @@ export default async function TournamentHomePage({
                         </span>
                       </Link>
                     );
-                  })
-                )}
+                  })}
               </CardContent>
-            </Card>
+            </Card>}
 
-            <Card>
+            {upcoming.length > 0 && <Card>
               <CardHeader className="flex-row items-center justify-between gap-3 p-5 pb-3">
                 <CardTitle className="flex items-center gap-2 text-sm">
                   <CalendarClock className="h-4 w-4 shrink-0 text-secondary" /> Coming up
@@ -566,12 +580,7 @@ export default async function TournamentHomePage({
                 </Button>
               </CardHeader>
               <CardContent className="space-y-2 p-5 pt-0">
-                {upcoming.length === 0 ? (
-                  <p className="flex min-h-16 items-center justify-center rounded-xl bg-muted/50 p-3 text-center text-sm text-muted-foreground">
-                    No scheduled fixtures.
-                  </p>
-                ) : (
-                  upcoming.map((match) => {
+                {upcoming.map((match) => {
                     const home = match.home_team_id ? teamById.get(match.home_team_id) : null;
                     const away = match.away_team_id ? teamById.get(match.away_team_id) : null;
                     return (
@@ -595,11 +604,10 @@ export default async function TournamentHomePage({
                         </span>
                       </Link>
                     );
-                  })
-                )}
+                  })}
               </CardContent>
-            </Card>
-          <Card>
+            </Card>}
+          {scored.length > 0 && <Card>
             <CardHeader className="flex-row items-center justify-between gap-3 p-5 pb-3">
               <CardTitle className="flex items-center gap-2 text-sm">
                 <Flame className="h-4 w-4 shrink-0 text-rose-500" /> Golden boot
@@ -611,12 +619,7 @@ export default async function TournamentHomePage({
               </Button>
             </CardHeader>
             <CardContent className="space-y-2.5 p-5 pt-0">
-              {scored.length === 0 ? (
-                <p className="flex min-h-16 items-center justify-center rounded-xl bg-muted/50 p-3 text-center text-sm text-muted-foreground">
-                  Goals appear here once the referee logs them.
-                </p>
-              ) : (
-                scored.slice(0, 6).map((player, index) => {
+              {scored.slice(0, 6).map((player, index) => {
                   const team = teamById.get(player.team_id);
                   return (
                     <div key={player.id} className="flex items-center gap-2.5">
@@ -646,12 +649,13 @@ export default async function TournamentHomePage({
                       </div>
                     </div>
                   );
-                })
-              )}
+                })}
             </CardContent>
-          </Card>
+          </Card>}
 
         </div>
+        )}
+        {(!beforeKickoff || fixtures.length > 0) && (
         <div className={groupStage ? "grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : "grid gap-5"}>
           {groupStage ? (
             <Card>
@@ -741,7 +745,8 @@ export default async function TournamentHomePage({
 
         </div>
 
-          {tournament.status === "REGISTRATION_OPEN" ? (
+        )}
+          {open && !beforeKickoff ? (
             <Card
               className="competition-entry border-primary/40 bg-primary-soft/40"
               style={{ borderColor: tenant?.primary_color ?? undefined }}
@@ -766,13 +771,6 @@ export default async function TournamentHomePage({
             </Card>
           ) : null}
 
-          {approvedTeams.length === 0 ? (
-            <EmptyState
-              icon={<Users className="h-5 w-5" />}
-              title="No teams yet"
-              description="Once entries are approved they appear here and in the draw."
-            />
-          ) : null}
       </div>
 
       {tournament.rules_md?.trim() ? (

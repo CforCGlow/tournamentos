@@ -7,9 +7,11 @@ import { cn } from "@/lib/utils";
 
 export function PublicNav({
   base,
+  hasBracket,
   variant = "desktop",
 }: {
   base: string;
+  hasBracket: boolean;
   variant?: "desktop" | "mobile";
 }) {
   const pathname = usePathname();
@@ -18,7 +20,7 @@ export function PublicNav({
     { href: base, Icon: Home, label: "Overview", exact: true },
     { href: `${base}/matches`, Icon: CalendarDays, label: "Matches" },
     { href: `${base}/table`, Icon: ListOrdered, label: "Table" },
-    { href: `${base}/bracket`, Icon: GitFork, label: "Bracket" },
+    ...(hasBracket ? [{ href: `${base}/bracket`, Icon: GitFork, label: "Bracket" }] : []),
     { href: `${base}/stats`, Icon: ChartColumn, label: "Stats" },
     { href: `${base}/teams`, Icon: Users, label: "Teams" },
   ];

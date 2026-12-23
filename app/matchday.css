@@ -46,7 +46,7 @@
 :is(.fan-site,.workspace) :is(input:not([type=checkbox],[type=radio],[type=color],[type=hidden]),select,textarea):focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:2px; }
 .fan-site .container { max-width:1280px; padding-inline:clamp(16px,4vw,50px); }
 .fan-site header { box-shadow:0 2px 14px #051a1210; }
-.fan-site main .competition-hero h1 { font-size:clamp(2.5rem,5vw,4.75rem); text-transform:uppercase; transform:skew(-5deg); padding-left:5px; line-height:1.06; }
+.fan-site main .competition-hero h1 { font-size:clamp(2.5rem,3.95vw,3.65rem); text-transform:uppercase; transform:skew(-5deg); padding-left:5px; line-height:1.06; }
 .fan-site .competition-hero .stadium { background-position:center; }
 .fan-site .bracket-tie { border-left:4px solid hsl(var(--primary)); }
 .fan-site .bracket-tie.border-amber-300 { border-left-color:#d09925; }
@@ -175,6 +175,7 @@
   .workspace .md-sidebar nav a { min-height:46px; }
   .workspace .md-sidebar nav a[aria-current] { font-weight:600; }
   .workspace .metric .text-xs { font-size:13px; }
+  .competition-feed { grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); }
   .competition-feed .md-panel-title { font-size:1.125rem; }
 }
 @media (min-width:1024px) and (max-width:1199px) {
@@ -205,13 +206,12 @@
   .competition-entry a { width:auto; margin-left:auto !important; }
 }
 @media (min-width:680px) and (max-width:1023px) {
-  .competition-feed { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .competition-feed > :last-child { grid-column:1/-1; }
+  .competition-feed { grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); }
+  .competition-feed > :nth-child(3) { grid-column:1/-1; }
 }
 @media (max-width:679px) {
   .competition-feed { gap:12px; }
   .competition-feed .md-panel > div:first-child { padding:12px 14px 8px; }
   .competition-feed .md-panel > div:last-child { padding-bottom:14px; }
-  .competition-feed .md-panel p.min-h-16 { min-height:0; }
-  .fan-site .competition-hero h1 { font-size:clamp(2rem,9vw,2.65rem); }
+  .fan-site .competition-hero h1 { font-size:clamp(1.7rem,7.4vw,2.65rem); }
 }

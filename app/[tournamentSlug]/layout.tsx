@@ -87,6 +87,7 @@ export default async function TournamentLayout({
   const { tournament, tenant } = data;
 
   const base = `/${tournament.slug}`;
+  const hasBracket = tournament.format !== "LEAGUE";
   const registrationOpen = tournament.status === "REGISTRATION_OPEN";
   const accent = tenant?.primary_color ?? "#10B981";
 
@@ -122,7 +123,7 @@ export default async function TournamentLayout({
             </span>
           </Link>
 
-          <PublicNav base={base} />
+          <PublicNav base={base} hasBracket={hasBracket} />
 
           <div className="flex items-center justify-end gap-2">
             <ThemeToggle className="text-muted-foreground" />
@@ -147,7 +148,7 @@ export default async function TournamentLayout({
 
       </header>
       <div className="phone-dock lg:hidden">
-        <PublicNav base={base} variant="mobile" />
+        <PublicNav base={base} hasBracket={hasBracket} variant="mobile" />
       </div>
 
       <main className="flex-1">{children}</main>
@@ -183,11 +184,13 @@ export default async function TournamentLayout({
                   Standings
                 </Link>
               </li>
-              <li>
-                <Link className="hover:text-foreground" href={`${base}/bracket`}>
-                  Knockout bracket
-                </Link>
-              </li>
+              {hasBracket && (
+                <li>
+                  <Link className="hover:text-foreground" href={`${base}/bracket`}>
+                    Knockout bracket
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link className="hover:text-foreground" href={`${base}/stats`}>
                   Player stats
