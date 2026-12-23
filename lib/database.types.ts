@@ -1,3 +1,4 @@
+import type { Offer, PlanOrder } from "./plans";
 export type Json =
   | string
   | number
@@ -221,6 +222,18 @@ type InsertOf<T, Optional extends keyof T> = Omit<T, Optional> &
 export interface Database {
   public: {
     Tables: {
+      plan_offers: {
+        Row: Offer;
+        Insert: Omit<Offer, "id" | "created_at">;
+        Update: Partial<Offer>;
+        Relationships: [];
+      };
+      plan_orders: {
+        Row: PlanOrder;
+        Insert: Pick<PlanOrder, "scope" | "tenant_id" | "plan" | "price" | "total" | "promo">;
+        Update: Partial<PlanOrder>;
+        Relationships: [];
+      };
       tenants: {
         Row: TenantRow;
         Insert: InsertOf<TenantRow, "id" | "logo_url" | "primary_color" | "plan_tier" | "status" | "valid_until" | "max_tournaments" | "created_at" | "updated_at">;
@@ -383,6 +396,8 @@ export interface Database {
       };
     };
     Functions: {
+      create_paid_tournament: { Args: { p_scope: string; p_details: Json }; Returns: string };
+      settle_plan: { Args: { p_scope: string; p_order: string; p_reference: string; p_total: number }; Returns: string };
       register_team: {
         Args: {
           p_tournament_id: string;

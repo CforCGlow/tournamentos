@@ -1,3 +1,5 @@
+import { Demo } from "@/components/dashboard/demo";
+import { accessFor } from "@/lib/billing";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -32,12 +34,15 @@ export default async function DashboardOverview({
   const ctx = await requireTenant(tenantSlug);
   const base = `/dashboard/${tenantSlug}`;
 
-  const { data: tournaments } = await ctx.supabase
+  const access = await accessFor(ctx.tenant.id);
+  if (access.demo) return <Demo slug={tenantSlug} unavailable={access.unavailable} />;
+  const { data: allTournaments } = await ctx.supabase
     .from("tournaments")
     .select("*")
     .eq("tenant_id", ctx.tenant.id)
     .order("created_at", { ascending: false });
 
+  const tournaments = allTournaments?.filter(t => access.until || access.covered.includes(t.id));
   const ids = (tournaments ?? []).map((tournament) => tournament.id);
   const safeIds = ids.length ? ids : ["00000000-0000-0000-0000-000000000000"];
 
@@ -84,8 +89,8 @@ export default async function DashboardOverview({
           </p>
         </div>
         <Button asChild>
-          <Link href={`${base}/tournaments`}>
-            <Plus className="h-4 w-4" /> New tournament
+          <Link href={access.canCreate ? `${base}/tournaments` : `${base}/subscription`}>
+            <Plus className="h-4 w-4" /> {access.canCreate ? "New tournament" : "View plans"}
           </Link>
         </Button>
       </div>

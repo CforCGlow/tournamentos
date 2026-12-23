@@ -10,7 +10,7 @@ import {
   UserCog,
   Users,
 } from "lucide-react";
-import { requireTenant } from "@/lib/auth";
+import { requirePaidTenant } from "@/lib/auth";
 import { removeMemberAction, updateMemberRoleAction } from "@/app/actions/members";
 import { FlashMessage } from "@/components/layout/flash-message";
 import { BackLink } from "@/components/layout/back-link";
@@ -54,7 +54,7 @@ export default async function RefereesPage({
 }) {
   const { tenantSlug } = await params;
   const query = await searchParams;
-  const ctx = await requireTenant(tenantSlug);
+  const ctx = await requirePaidTenant(tenantSlug);
 
   const { data: members } = await ctx.supabase
     .from("tenant_members")

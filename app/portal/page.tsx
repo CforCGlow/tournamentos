@@ -36,7 +36,7 @@ export default async function PortalPage() {
             <h1 className="font-display text-2xl font-semibold">Create your workspace</h1>
             <p className="text-sm text-muted-foreground">
               Signed in as <span className="font-medium text-foreground">{profile.email}</span>.
-              Choose a name and web address for your competitions.
+              Set up a workspace to explore the demo. Creating a tournament requires a paid subscription.
             </p>
           </div>
 

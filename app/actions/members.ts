@@ -12,7 +12,7 @@ import {
   text,
   type ActionState,
 } from "@/lib/actions";
-import { requireTenant } from "@/lib/auth";
+import { requirePaidTenant } from "@/lib/auth";
 
 function tempPassword(): string {
   return `Ref-${Math.random().toString(36).slice(2, 8)}7`;
@@ -24,7 +24,7 @@ export async function inviteMemberAction(
   formData: FormData,
 ): Promise<ActionState> {
   const slug = text(formData, "tenant_slug");
-  const ctx = await requireTenant(slug);
+  const ctx = await requirePaidTenant(slug);
 
   const parsed = inviteMemberSchema.safeParse(formToObject(formData));
   if (!parsed.success) {
@@ -81,7 +81,7 @@ export async function inviteMemberAction(
 export async function removeMemberAction(formData: FormData): Promise<void> {
   const slug = text(formData, "tenant_slug");
   const memberId = text(formData, "member_id");
-  const ctx = await requireTenant(slug);
+  const ctx = await requirePaidTenant(slug);
 
   const { data: member } = await ctx.supabase
     .from("tenant_members")
@@ -110,7 +110,7 @@ export async function updateMemberRoleAction(formData: FormData): Promise<void> 
   const slug = text(formData, "tenant_slug");
   const memberId = text(formData, "member_id");
   const role = text(formData, "role");
-  const ctx = await requireTenant(slug);
+  const ctx = await requirePaidTenant(slug);
 
   if (!["TOURNAMENT_ADMIN", "TEAM_MANAGER", "REFEREE"].includes(role)) {
     redirectWithError(`/dashboard/${slug}/referees`, "Unknown role.");

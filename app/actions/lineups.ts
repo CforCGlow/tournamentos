@@ -35,7 +35,7 @@ export async function saveLineupAction(formData: FormData): Promise<void> {
     .maybeSingle();
 
   const admin = tournament
-    ? await isTenantAdmin(supabase, tournament.tenant_id, ctx.profile.id)
+    ? await isTenantAdmin(supabase, tournament.tenant_id, ctx.profile.id, match.tournament_id)
     : false;
 
   if (team.manager_id !== ctx.profile.id && !admin) {

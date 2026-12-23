@@ -228,6 +228,10 @@ export default async function LandingPage() {
             <p className="text-xs font-bold uppercase tracking-widest text-primary">For organisers</p>
             <h2 className="mb-6 mt-2 font-display text-3xl font-semibold sm:text-4xl">Workspace plans</h2>
             <PlanCards fees={fees} />
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">Explore the demo before subscribing. A paid plan is required to create a tournament.</p>
+              <Button asChild><Link href={ctaHref}>{profile ? "Open workspace" : "Explore demo"} <ArrowRight size={16} /></Link></Button>
+            </div>
           </section>
         )}
 
