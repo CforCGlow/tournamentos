@@ -266,7 +266,7 @@ export default async function TournamentControlPage({
       <FlashMessage flash={query.flash} error={query.error} />
       <BackLink href={`/dashboard/${tenantSlug}/tournaments`} label="All tournaments" />
 
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="board-heading mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             {TOURNAMENT_FORMATS[tournament.format]}
@@ -302,7 +302,7 @@ export default async function TournamentControlPage({
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="metrics grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard
           label="Entry fees collected"
           value={formatMoney(collected)}

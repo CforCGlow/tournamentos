@@ -1,4 +1,4 @@
--- SEU LigaPro migration v1 -> v2 (roles + one-club-per-manager)
+-- SEU Matchday BD migration v1 -> v2 (roles + one-club-per-manager)
 -- Run AFTER schema v1 was applied. Safe to re-run.
 -- NOTE: if a manager owns 2+ clubs, the last statement fails.
 -- Fix by keeping one club per manager, then re-run.

@@ -1,3 +1,6 @@
+import { Demo } from "@/components/dashboard/demo";
+import { accessFor } from "@/lib/billing";
+import { SearchGrid } from "@/components/ui/search-grid";
 import Link from "next/link";
 import { ArrowUpRight, CalendarClock, Trophy, Users } from "lucide-react";
 import { requireTenant } from "@/lib/auth";
@@ -26,12 +29,15 @@ export default async function TournamentsPage({
   const ctx = await requireTenant(tenantSlug);
   const base = `/dashboard/${tenantSlug}`;
 
-  const { data: tournaments } = await ctx.supabase
+  const access = await accessFor(ctx.tenant.id);
+  if (access.demo) return <Demo slug={tenantSlug} unavailable={access.unavailable} />;
+  const { data: allTournaments } = await ctx.supabase
     .from("tournaments")
     .select("*")
     .eq("tenant_id", ctx.tenant.id)
     .order("created_at", { ascending: false });
 
+  const tournaments = allTournaments?.filter(t => access.until || access.covered.includes(t.id));
   const ids = (tournaments ?? []).map((tournament) => tournament.id);
   const { data: teams } = ids.length
     ? await ctx.supabase.from("teams").select("id, tournament_id, registration_status").in("tournament_id", ids)
@@ -65,7 +71,8 @@ export default async function TournamentsPage({
               : `${used} ${used === 1 ? "competition" : "competitions"} in this workspace.`}
           </p>
         </div>
-        <CreateTournamentDialog tenantSlug={tenantSlug} tenantId={ctx.tenant.id} />
+        {access.canCreate ? <CreateTournamentDialog tenantSlug={tenantSlug} tenantId={ctx.tenant.id} /> :
+          <Button asChild><Link href={`${base}/subscription`}>Subscribe for another tournament</Link></Button>}
       </div>
 
       {(tournaments ?? []).length === 0 ? (
@@ -74,11 +81,12 @@ export default async function TournamentsPage({
           title="No tournaments yet"
           description="Create a league, a knockout cup, or a groups-plus-knockout competition."
           action={
-            <CreateTournamentDialog tenantSlug={tenantSlug} tenantId={ctx.tenant.id} />
+            access.canCreate ? <CreateTournamentDialog tenantSlug={tenantSlug} tenantId={ctx.tenant.id} /> :
+          <Button asChild><Link href={`${base}/subscription`}>Subscribe for another tournament</Link></Button>
           }
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <SearchGrid noun="tournaments" labels={(tournaments ?? []).map(t => t.name + " " + t.slug)} className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {(tournaments ?? []).map((tournament) => (
             <Card key={tournament.id} className="flex h-full flex-col">
               <CardContent className="flex flex-1 flex-col gap-4 p-5">
@@ -132,7 +140,7 @@ export default async function TournamentsPage({
               </CardContent>
             </Card>
           ))}
-        </div>
+        </SearchGrid>
       )}
     </div>
   );

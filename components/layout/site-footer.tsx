@@ -58,7 +58,7 @@ export function SiteFooter({ tagline, brandName }: { tagline?: string; brandName
 
       <div className="border-t">
         <div className="container flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} {brandName ?? "LigaPro"}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {brandName ?? "Matchday BD"}. All rights reserved.</p>
           <p>Tournament operations, from draw to trophy.</p>
         </div>
       </div>

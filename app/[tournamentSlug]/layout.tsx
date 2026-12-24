@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, CalendarClock, Radio, Trophy } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Trophy } from "lucide-react";
 import { createClient } from "@/utils/supabase/server";
 import { PublicNav } from "@/components/public/public-nav";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -87,15 +87,16 @@ export default async function TournamentLayout({
   const { tournament, tenant } = data;
 
   const base = `/${tournament.slug}`;
+  const hasBracket = tournament.format !== "LEAGUE";
   const registrationOpen = tournament.status === "REGISTRATION_OPEN";
   const accent = tenant?.primary_color ?? "#10B981";
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface/40">
+    <div className="fan-site flex min-h-dvh flex-col bg-surface">
       <div className="h-1 w-full" style={{ backgroundColor: accent }} aria-hidden />
 
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-        <div className="container grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
+        <div className="container grid h-16 grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
           <Link href={base} className="flex min-w-0 items-center gap-3">
             {tenant?.logo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -122,33 +123,27 @@ export default async function TournamentLayout({
             </span>
           </Link>
 
-          <PublicNav base={base} />
+          <PublicNav base={base} hasBracket={hasBracket} />
 
           <div className="flex items-center justify-end gap-2">
             <ThemeToggle className="text-muted-foreground" />
-            {registrationOpen ? (
-              <Button asChild size="sm" className="hidden sm:inline-flex">
+            {registrationOpen && (
+              <Button asChild size="sm" className="inline-flex">
                 <Link href={`${base}/register`}>
-                  <Trophy className="h-4 w-4" /> Register team
-                </Link>
-              </Button>
-            ) : (
-              <Button asChild size="sm" variant="outline" className="hidden sm:inline-flex">
-                <Link href={`${base}/matches`}>
-                  <Radio className="h-4 w-4" /> Matches
+                  <Trophy className="hidden h-4 w-4 sm:block" /> Register team
                 </Link>
               </Button>
             )}
-            <Button asChild size="sm" variant="ghost" className="hidden md:inline-flex">
-              <Link href="/">LigaPro</Link>
+            <Button asChild size="sm" variant="ghost" className="hidden xl:inline-flex">
+              <Link href="/">Matchday BD</Link>
             </Button>
           </div>
         </div>
 
-        <div className="lg:hidden">
-          <PublicNav base={base} variant="mobile" />
-        </div>
       </header>
+      <div className="phone-dock lg:hidden">
+        <PublicNav base={base} hasBracket={hasBracket} variant="mobile" />
+      </div>
 
       <main className="flex-1">{children}</main>
 
@@ -157,7 +152,7 @@ export default async function TournamentLayout({
           <div className="space-y-3">
             <p className="font-display text-base font-semibold">{tournament.name}</p>
             <p className="text-sm text-muted-foreground">
-              {TOURNAMENT_FORMATS[tournament.format]} organised by {tenant?.name ?? "LigaPro"}.
+              {TOURNAMENT_FORMATS[tournament.format]} organised by {tenant?.name ?? "Matchday BD"}.
             </p>
             <div className="flex flex-wrap gap-1.5">
               <Badge variant="neutral">
@@ -183,11 +178,13 @@ export default async function TournamentLayout({
                   Standings
                 </Link>
               </li>
-              <li>
-                <Link className="hover:text-foreground" href={`${base}/bracket`}>
-                  Knockout bracket
-                </Link>
-              </li>
+              {hasBracket && (
+                <li>
+                  <Link className="hover:text-foreground" href={`${base}/bracket`}>
+                    Knockout bracket
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link className="hover:text-foreground" href={`${base}/stats`}>
                   Player stats
@@ -218,7 +215,7 @@ export default async function TournamentLayout({
               </li>
               <li>
                 <Link className="hover:text-foreground" href="/">
-                  LigaPro platform
+                  Matchday BD platform
                 </Link>
               </li>
             </ul>
@@ -228,11 +225,11 @@ export default async function TournamentLayout({
         <div className="border-t">
           <div className="container flex flex-col items-center justify-between gap-2 py-4 text-[11px] text-muted-foreground sm:flex-row">
             <p>
-              © {new Date().getFullYear()} {tenant?.name ?? "LigaPro"}. Results are official once
+              © {new Date().getFullYear()} {tenant?.name ?? "Matchday BD"}. Results are official once
               the referee signs off.
             </p>
             <Link href="/" className="inline-flex items-center gap-1 hover:text-foreground">
-              Powered by LigaPro <ArrowUpRight className="h-3 w-3" />
+              Powered by Matchday BD <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>
         </div>

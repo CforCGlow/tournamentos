@@ -1,4 +1,4 @@
--- SEU LigaPro migration v6: one jersey number per squad
+-- SEU Matchday BD migration v6: one jersey number per squad
 -- Run AFTER v5. Safe to re-run.
 -- If it fails with "duplicate key", find clashes first and renumber:
 --   select team_id, jersey_no, count(*) from players

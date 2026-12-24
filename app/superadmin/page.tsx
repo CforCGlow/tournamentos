@@ -67,25 +67,25 @@ export default async function SuperAdminPage() {
   return (
     <PortalShell
       nav={SUPERADMIN_NAV}
-      brandName="LigaPro Platform"
+      brandName="Matchday BD Platform"
       brandSubtitle="SuperAdmin"
       userName={ctx.profile.full_name}
       userRole="Platform owner"
       publicHref="/"
     >
-      <div className="mb-6">
+      <div className="board-heading mb-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-          Platform control
+          Matchday BD
         </p>
         <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">
-          Good to see you, {ctx.profile.full_name.split(" ")[0]}
+          Platform overview
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Workspaces, competitions and platform health in one view.
+          Manage organiser access and review competition activity.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="metrics grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard
           label="Workspaces"
           value={workspaces.length}

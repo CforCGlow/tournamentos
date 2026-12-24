@@ -103,7 +103,7 @@ export function SiteContentForm({ content }: { content: SiteContent }) {
 
       <Section
         title="Logo"
-        description="The wordmark in the header, footer and every console. The second word keeps the green highlight."
+        description="Matchday BD uses the uploaded football logo. Other names display as text beside the ball."
       >
         <div className="grid gap-4 sm:grid-cols-3">
           <Field
@@ -111,21 +111,21 @@ export function SiteContentForm({ content }: { content: SiteContent }) {
             label="Wordmark"
             value={content.brand.name}
             maxLength={40}
-            hint="Shown in dark text."
+            hint="Default: Matchday."
           />
           <Field
             name="brand.accent"
-            label="Highlighted part"
+            label="Second part"
             value={content.brand.accent}
             maxLength={40}
-            hint="Shown in the brand colour."
+            hint="Default: BD."
           />
           <Field
             name="brand.tagline"
             label="Tagline"
             value={content.brand.tagline}
             maxLength={72}
-            hint="The small uppercase line underneath."
+            hint="Shown below custom text wordmarks."
           />
         </div>
       </Section>
@@ -341,7 +341,7 @@ export function SiteContentForm({ content }: { content: SiteContent }) {
 
       <Section
         title="Footer"
-        description="The short description under the LigaPro mark at the bottom of the home page."
+        description="The short description under the Matchday BD mark at the bottom of the home page."
       >
         <Field
           name="footer.tagline"

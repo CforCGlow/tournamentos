@@ -239,9 +239,9 @@ export function LiveConsole({
   );
 
   return (
-    <div className="space-y-5">
+    <div className="official-console space-y-5">
       {/* Scoreboard ------------------------------------------------------- */}
-      <div className="overflow-hidden rounded-2xl bg-slate-950 text-white shadow-lg">
+      <div className="score-stage overflow-hidden rounded-2xl bg-slate-950 text-white shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5">
           <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <Trophy className="h-3.5 w-3.5" />
@@ -260,7 +260,7 @@ export function LiveConsole({
           </div>
         </div>
 
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-5 sm:gap-4">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-4 py-5 sm:gap-4">
           <div className="min-w-0 text-center sm:text-right">
             <p className="truncate font-display text-base font-semibold sm:text-lg">{home.name}</p>
             <p className="text-[10px] uppercase tracking-wider text-slate-400">{home.short_name}</p>

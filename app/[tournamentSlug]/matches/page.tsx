@@ -116,16 +116,16 @@ export default async function PublicMatchesPage({
     <div className="container py-8">
       <BackLink href={base} label="Back to tournament" />
       <LiveMatchRefresher tournamentId={tournament.id} />
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="board-heading flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             Fixtures &amp; results
           </p>
           <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight">
-            Every match, every minute
+            Match centre
           </h1>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            {fixtures.length} fixtures scheduled across {byRound.size} round
+            {filtered.length} fixtures across {byRound.size} round
             {byRound.size === 1 ? "" : "s"}. Scores update live while the referee is on the
             pitch.
           </p>
@@ -152,11 +152,12 @@ export default async function PublicMatchesPage({
         {FILTERS.map((entry) => (
           <Link
             key={entry.key}
+            aria-current={filter === entry.key ? "page" : undefined}
             href={entry.key === "all" ? `${base}/matches` : `${base}/matches?status=${entry.key}`}
             className={cn(
               "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
               filter === entry.key
-                ? "border-slate-900 bg-slate-900 text-white"
+                ? "border-primary bg-primary text-primary-foreground"
                 : "border-border text-muted-foreground hover:border-slate-400 hover:text-foreground",
             )}
           >

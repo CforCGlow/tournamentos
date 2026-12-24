@@ -36,7 +36,7 @@ export function CreateTenantForm() {
           <DialogTitle>Provision a client</DialogTitle>
           <DialogDescription>
             Create the workspace and optionally issue the organiser&apos;s first admin
-            account. Workspaces are free and unlimited.
+            account.
           </DialogDescription>
         </DialogHeader>
 
@@ -122,8 +122,7 @@ export function CreateTenantForm() {
                 />
               </div>
               <p className="flex items-end text-[11px] text-muted-foreground">
-                Every workspace runs the full platform for free — unlimited tournaments,
-                teams and referees.
+                Set organiser fees in Subscriptions. Team entry fees are managed separately.
               </p>
             </div>
 

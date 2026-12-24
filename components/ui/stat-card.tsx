@@ -24,19 +24,19 @@ export function StatCard({
   } as const;
 
   return (
-    <div className={cn("surface-card p-5", className)}>
+    <div className={cn("metric surface-card p-4 sm:p-5", className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             {label}
           </p>
-          <p className="mt-1.5 font-display text-2xl font-semibold leading-none tracking-tight">
+          <p className="mt-1.5 font-display text-3xl font-semibold leading-none tracking-tight">
             {value}
           </p>
-          {hint ? <p className="mt-2 truncate text-xs text-muted-foreground">{hint}</p> : null}
+          {hint ? <p className="mt-2 text-xs text-muted-foreground">{hint}</p> : null}
         </div>
         {icon ? (
-          <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", tones[tone])}>
+          <div className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg", tones[tone])}>
             {icon}
           </div>
         ) : null}

@@ -61,7 +61,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "Inter",
+          "Inter Variable",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -72,8 +72,8 @@ const config: Config = {
           "sans-serif",
         ],
         display: [
-          "Oswald",
-          "Inter",
+          "Oswald Variable",
+          "Inter Variable",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",

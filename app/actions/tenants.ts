@@ -20,7 +20,7 @@ import {
 
 function tempPassword(): string {
   const random = Math.random().toString(36).slice(2, 8);
-  return `Liga-${random}9`;
+  return `Matchday-${random}9`;
 }
 
 /**
@@ -152,8 +152,7 @@ const RESERVED_SLUGS = new Set([
 
 /**
  * Creates a workspace for the signed-in user and makes them its first
- * TOURNAMENT_ADMIN. Workspaces are free, so signing up leads straight into a
- * working console instead of waiting for an owner to provision one.
+ * TOURNAMENT_ADMIN.
  */
 export async function createWorkspaceAction(
   _prev: ActionState,

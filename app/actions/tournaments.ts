@@ -1,5 +1,7 @@
 "use server";
 
+import { createAdminClient } from "@/utils/supabase/admin";
+import { billingScope } from "@/lib/billing";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireTenant, requireTournament } from "@/lib/auth";
@@ -73,9 +75,9 @@ export async function createTournamentAction(
   }
 
   const data = parsed.data;
-  const { data: tournament, error } = await ctx.supabase
-    .from("tournaments")
-    .insert({
+  const { data: createdId, error } = await createAdminClient().rpc("create_paid_tournament", {
+    p_scope: billingScope,
+    p_details: {
       tenant_id: ctx.tenant.id,
       name: data.name,
       slug: data.slug,
@@ -94,11 +96,10 @@ export async function createTournamentAction(
       tiebreaker_order: data.tiebreakers,
       rules_md: data.rules_md,
       banner_url: data.banner_url,
-    })
-    .select("id")
-    .single();
+    },
+  });
 
-  if (error || !tournament) {
+  if (error || !createdId) {
     return fail(explainDbError(error));
   }
 
@@ -106,7 +107,7 @@ export async function createTournamentAction(
   revalidatePath("/superadmin");
   revalidatePath(`/${data.slug}`);
   return succeed("Tournament created. Add your registration rules next.", {
-    redirect: tournamentUrl(slug, tournament.id),
+    redirect: tournamentUrl(slug, createdId),
   });
 }
 

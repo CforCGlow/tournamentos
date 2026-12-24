@@ -1,3 +1,4 @@
+import { accessFor } from "@/lib/billing";
 import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
@@ -55,7 +56,10 @@ export async function isTenantAdmin(
   supabase: SessionContext["supabase"],
   tenantId: string,
   userId: string,
+  tournamentId: string,
 ): Promise<boolean> {
+  const access = await accessFor(tenantId);
+  if (!access.until && !access.covered.includes(tournamentId)) return false;
   if (await isSuperAdmin(supabase, userId)) return true;
   const { data } = await supabase
     .from("tenant_members")
@@ -111,11 +115,20 @@ export async function requireTenant(
   return { ...ctx, tenant, role: (membership?.role as TenantRole) ?? "TOURNAMENT_ADMIN" };
 }
 
+export async function requirePaidTenant(slug: string, tournamentId?: string) {
+  const ctx = await requireTenant(slug);
+  const access = await accessFor(ctx.tenant.id);
+  if (access.demo || (tournamentId && !access.until && !access.covered.includes(tournamentId))) {
+    redirect(`/dashboard/${slug}/subscription`);
+  }
+  return ctx;
+}
+
 export async function requireTournament(
   slug: string,
   tournamentId: string,
 ): Promise<TenantContext & { tournament: TournamentRow }> {
-  const ctx = await requireTenant(slug);
+  const ctx = await requirePaidTenant(slug, tournamentId);
   const { data: tournament } = await ctx.supabase
     .from("tournaments")
     .select("*")
@@ -148,7 +161,7 @@ export async function requireTeamContext(teamId: string): Promise<TeamContext> {
     .eq("id", team.tournament_id)
     .maybeSingle();
 
-  const admin = tournament ? await isTenantAdmin(ctx.supabase, tournament.tenant_id, ctx.profile.id) : false;
+  const admin = tournament ? await isTenantAdmin(ctx.supabase, tournament.tenant_id, ctx.profile.id, team.tournament_id) : false;
 
   if (team.manager_id !== ctx.profile.id && !admin) {
     redirect("/portal");
@@ -175,7 +188,7 @@ export async function requireMatchContext(matchId: string): Promise<
     .eq("id", match.tournament_id)
     .maybeSingle();
 
-  const admin = tournament ? await isTenantAdmin(ctx.supabase, tournament.tenant_id, ctx.profile.id) : false;
+  const admin = tournament ? await isTenantAdmin(ctx.supabase, tournament.tenant_id, ctx.profile.id, match.tournament_id) : false;
 
   if (match.referee_id !== ctx.profile.id && !admin) {
     redirect("/portal");

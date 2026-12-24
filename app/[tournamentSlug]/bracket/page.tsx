@@ -89,7 +89,7 @@ export default async function PublicBracketPage({
   return (
     <div className="container py-8">
       <BackLink href={`/${tournament.slug}`} label="Back to tournament" />
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="board-heading flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             Road to the final
@@ -148,7 +148,7 @@ export default async function PublicBracketPage({
                         key={match.id}
                         href={`/${tournament.slug}/matches/${match.id}`}
                         className={cn(
-                          "block rounded-lg border bg-card p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+                          "bracket-tie block rounded-xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
                           roundIndex === rounds.length - 1 && "border-amber-300",
                         )}
                       >
@@ -166,7 +166,7 @@ export default async function PublicBracketPage({
                             <div
                               key={`${match.id}-${sideIndex}`}
                               className={cn(
-                                "mt-1.5 flex items-center gap-2 rounded px-1 py-0.5",
+                                "mt-1.5 flex items-center gap-2 rounded-md px-2 py-2",
                                 isWinner && "bg-emerald-50",
                               )}
                             >

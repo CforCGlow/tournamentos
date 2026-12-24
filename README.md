@@ -1,4 +1,4 @@
-# LigaPro
+# Matchday BD
 
 Multi-tenant B2B SaaS for football tournament and league operations. One deployment runs many
 independent competitions: licensing and tenant provisioning for the platform owner, a full organiser
@@ -233,6 +233,8 @@ supabase/migrations/       complete schema
 
 ## Deployment (Vercel)
 
+Target production origin: `https://matchdaybd.vercel.app`. Assign the domain in Vercel and update the site origin and Supabase redirect settings at cutover. Preview builds use their own Vercel origin for metadata.
+
 1. Push the repository and import it into Vercel.
 2. Add the four environment variables from `.env.example` (production values).
 3. Deploy. `npm run build` is the build command; no extra configuration is required.
@@ -255,5 +257,5 @@ supabase/migrations/       complete schema
 
 ---
 
-© LigaPro. Built as a production-ready reference implementation; no sample data or placeholder
+© Matchday BD. Built as a production-ready reference implementation; no sample data or placeholder
 screens are included.

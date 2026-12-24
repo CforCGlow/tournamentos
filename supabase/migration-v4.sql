@@ -1,4 +1,4 @@
--- SEU LigaPro migration v4: batch + student_id on players
+-- SEU Matchday BD migration v4: batch + student_id on players
 -- Run AFTER v2/v3. Safe to re-run.
 alter table players add column if not exists batch varchar(20) not null default '';
 alter table players add column if not exists student_id text;

@@ -41,7 +41,7 @@ export function TenantSettingsForm({ tenant }: { tenant: TenantRow }) {
           />
         </div>
         <p className="flex items-end text-[11px] text-muted-foreground">
-          Workspaces are free and unlimited. Use Suspend on the overview to take one
+          Use Suspend on the overview to take one
           offline.
         </p>
       </div>

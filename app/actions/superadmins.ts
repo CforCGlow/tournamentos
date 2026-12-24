@@ -21,7 +21,7 @@ const superAdminSchema = z.object({
 });
 
 function tempPassword(): string {
-  return `Liga-${Math.random().toString(36).slice(2, 8)}9`;
+  return `Matchday-${Math.random().toString(36).slice(2, 8)}9`;
 }
 
 /**

@@ -40,7 +40,7 @@ async function matchContext(matchId: string): Promise<{
 
   if (!tournament) redirectWithError("/portal", "Tournament not found.");
 
-  const admin = await isTenantAdmin(ctx.supabase, tournament.tenant_id, ctx.profile.id);
+  const admin = await isTenantAdmin(ctx.supabase, tournament.tenant_id, ctx.profile.id, match.tournament_id);
 
   if (match.referee_id !== ctx.profile.id && !admin) {
     redirectWithError("/portal", "You are not assigned to this match.");

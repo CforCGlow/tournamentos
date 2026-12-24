@@ -1,4 +1,4 @@
--- SEU LigaPro schema for Supabase (PostgreSQL) - v2 (roles)
+-- SEU Matchday BD schema for Supabase (PostgreSQL) - v2 (roles)
 -- Fresh install: run this file in Supabase Dashboard -> SQL Editor.
 -- Existing v1 database: run supabase/migration-v2.sql instead.
 

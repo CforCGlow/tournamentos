@@ -27,7 +27,7 @@ export default async function PortalPage() {
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-6 py-12">
+      <main className="stadium flex flex-1 items-center justify-center px-6 py-12">
         <div className="w-full max-w-md space-y-6 rounded-xl border bg-card p-8 shadow-sm">
           <div className="space-y-2 text-center">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-emerald-700">
@@ -36,7 +36,7 @@ export default async function PortalPage() {
             <h1 className="font-display text-2xl font-semibold">Create your workspace</h1>
             <p className="text-sm text-muted-foreground">
               Signed in as <span className="font-medium text-foreground">{profile.email}</span>.
-              Set up a competition workspace — free, unlimited and ready in seconds.
+              Set up a workspace to explore the demo. Creating a tournament requires a paid subscription.
             </p>
           </div>
 

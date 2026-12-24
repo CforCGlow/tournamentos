@@ -192,7 +192,7 @@ export default async function ManagerTeamPage({
       <FlashMessage flash={query.flash} error={query.error} />
       <BackLink href="/portal" label="All my teams" />
 
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="board-heading mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-4">
           <Crest
             name={team.name}
@@ -207,7 +207,7 @@ export default async function ManagerTeamPage({
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2">
               <h1 className="font-display text-2xl font-semibold tracking-tight">{team.name}</h1>
-              <Badge variant="outline">{team.short_name}</Badge>
+              <Badge variant="dark">{team.short_name}</Badge>
               <RegistrationBadge status={team.registration_status} />
               <PaymentBadge status={team.payment_status} />
               {rosterLocked ? (
@@ -247,7 +247,7 @@ export default async function ManagerTeamPage({
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="metrics grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard
           label="Squad registered"
           value={`${squad.length} / ${maxSquad}`}
@@ -294,12 +294,17 @@ export default async function ManagerTeamPage({
         />
       </div>
 
-      <div className="mt-6 grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+      <nav aria-label="Team sections" className="section-links">
+        <a href="#squad">Squad</a><a href="#fixtures">Fixtures</a>
+        <a href="#submission">Submission</a><a href="#payment">Payment</a>
+        <a href="#details">Team details</a>
+      </nav>
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           <Card>
             <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
               <div>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle id="squad" className="flex items-center gap-2">
                   <Shirt className="h-4 w-4 text-primary" /> Squad
                 </CardTitle>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -529,7 +534,7 @@ export default async function ManagerTeamPage({
 
           <Card>
             <CardHeader className="flex-row items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle id="fixtures" className="flex items-center gap-2">
                 <CalendarDays className="h-4 w-4 text-secondary" /> Fixtures
               </CardTitle>
               <Badge variant="neutral">{teamFixtures.length}</Badge>
@@ -629,7 +634,7 @@ export default async function ManagerTeamPage({
         <div className="space-y-5">
           <Card className={team.registration_status === "APPROVED" ? "border-emerald-200" : undefined}>
             <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle id="submission" className="flex items-center gap-2">
                 <ClipboardCheck className="h-4 w-4 text-primary" /> Team submission
               </CardTitle>
               {team.registration_status === "APPROVED" ? (
@@ -720,7 +725,7 @@ export default async function ManagerTeamPage({
 
           <Card>
             <CardHeader className="flex-row items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle id="payment" className="flex items-center gap-2">
                 <Coins className="h-4 w-4 text-primary" /> Entry payment
               </CardTitle>
               <PaymentBadge status={team.payment_status} />
@@ -846,7 +851,7 @@ export default async function ManagerTeamPage({
 
           <Card>
             <CardHeader className="flex-row items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle id="details" className="flex items-center gap-2">
                 <UserRound className="h-4 w-4 text-secondary" /> Coach & registration details
               </CardTitle>
               {missingFields.length ? <Badge variant="warning" className="uppercase tracking-wide whitespace-nowrap">needs details</Badge> : null}

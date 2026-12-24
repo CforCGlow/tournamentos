@@ -71,23 +71,23 @@ export interface SiteContent {
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   brand: {
-    name: "Liga",
-    accent: "Pro",
+    name: "Matchday",
+    accent: "BD",
     tagline: "Tournament OS",
   },
   hero: {
-    badge: "From registration to the final whistle",
-    title: "Run the whole tournament.",
-    titleAccent: "Not just the spreadsheet.",
+    badge: "Football tournament management",
+    title: "Your tournament.",
+    titleAccent: "Your matchday.",
     description:
-      "Take entries, verify squads, draw the groups and build every fixture. Referees score from the touchline and your fans follow live scores, tables and brackets from the first matchday to the trophy.",
-    primaryCta: "Create your workspace",
+      "Manage registrations, fixtures, live scores and standings for your football tournament, all in one place.",
+    primaryCta: "Get started",
     secondaryCta: "Browse tournaments",
     clientsLabel: "Clients served",
     tournamentsLabel: "Tournaments hosted",
   },
   loop: {
-    title: "One system for every stage of a football tournament.",
+    title: "How it works",
     entries: {
       label: "Entries",
       hint: "Teams enter online and squads are verified.",
@@ -106,8 +106,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
   },
   tournaments: {
-    eyebrow: "Public portal",
-    title: "Competitions open to the public",
+    eyebrow: "Competition directory",
+    title: "Explore tournaments",
     description:
       "Every tournament publishes its own public page — fixtures, live scores, tables, brackets and player leaderboards.",
     cta: "List your tournament",
@@ -124,7 +124,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   features: {
     eyebrow: "Features",
-    title: "Everything football tournament needs",
+    title: "Tools for every matchday",
     description:
       "From the first entry to the final table — one place for organisers, referees, teams and fans.",
     items: [
@@ -175,7 +175,7 @@ function asRecord(value: unknown): Record<string, unknown> {
 
 function str(value: unknown, fallback: string, max: number): string {
   if (typeof value !== "string") return fallback;
-  const trimmed = value.replace(/\s+/g, " ").trim();
+  const trimmed = value.replace(/\bLiga\s*Pro\b/gi, "Matchday BD").replace(/\s+/g, " ").trim();
   if (!trimmed) return fallback;
   return trimmed.slice(0, max);
 }
@@ -193,7 +193,22 @@ export function mergeSiteContent(raw: unknown): SiteContent {
   const defaults = DEFAULT_SITE_CONTENT;
   const root = asRecord(raw);
   const brand = asRecord(root.brand);
-  const hero = asRecord(root.hero);
+  // Upgrade the original split wordmark in saved home.json without writing to storage.
+  if (/^liga(?:\s*pro)?$/i.test(String(brand.name).trim()) && /^(pro)?$/i.test(String(brand.accent ?? "").trim())) {
+    return mergeSiteContent({ ...root, brand: { ...brand, name: defaults.brand.name, accent: defaults.brand.accent } });
+  }
+  // Replace only the original shipped lines, leaving personalised copy intact.
+  const hero = { ...asRecord(root.hero) };
+  const legacyHero = {
+    badge: "From registration to the final whistle",
+    title: "Run the whole tournament.",
+    titleAccent: "Not just the spreadsheet.",
+    description: "Take entries, verify squads, draw the groups and build every fixture. Referees score from the touchline and your fans follow live scores, tables and brackets from the first matchday to the trophy.",
+    primaryCta: "Create your workspace",
+  };
+  for (const [key, line] of Object.entries(legacyHero)) {
+    if (str(hero[key], "", MAX_LENGTH.long).toLowerCase() === line.toLowerCase()) delete hero[key];
+  }
   const loop = asRecord(root.loop);
   const tournaments = asRecord(root.tournaments);
   const cta = asRecord(root.cta);

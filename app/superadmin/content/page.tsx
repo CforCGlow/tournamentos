@@ -27,7 +27,7 @@ function fingerprint(value: unknown): string {
 export default async function SiteContentPage() {
   const ctx = await requireSuperAdmin();
   const content = await getSiteContent();
-  const siteHost = (process.env.NEXT_PUBLIC_SITE_URL ?? "your public site").replace(
+  const siteHost = (process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_URL ?? "this preview" : process.env.NEXT_PUBLIC_SITE_URL ?? "your public site").replace(
     /^https?:\/\//,
     "",
   );
@@ -35,7 +35,7 @@ export default async function SiteContentPage() {
   return (
     <PortalShell
       nav={SUPERADMIN_NAV}
-      brandName="LigaPro Platform"
+      brandName="Matchday BD Platform"
       brandSubtitle="SuperAdmin"
       userName={ctx.profile.full_name}
       userRole="Platform owner"

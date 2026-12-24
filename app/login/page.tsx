@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/login-form";
@@ -18,14 +17,7 @@ export default async function LoginPage({
     <AuthShell
       title="Welcome back"
       subtitle="Sign in to your organiser, manager or referee workspace."
-      footer={
-        <>
-          New to LigaPro?{" "}
-          <Link href="/register" className="font-semibold text-primary hover:underline">
-            Create a free account
-          </Link>
-        </>
-      }
+      footer={null}
     >
       <LoginForm next={next} initialError={params.error} />
     </AuthShell>

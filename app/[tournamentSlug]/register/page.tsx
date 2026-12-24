@@ -245,7 +245,7 @@ export default async function PublicRegisterPage({
               </div>
 
               {[
-                { label: "Organiser", value: tenant?.name ?? "LigaPro" },
+                { label: "Organiser", value: tenant?.name ?? "Matchday BD" },
                 { label: "Format", value: TOURNAMENT_FORMATS[tournament.format] },
                 {
                   label: "Matchdays",
