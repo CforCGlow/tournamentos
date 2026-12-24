@@ -1,3 +1,6 @@
+import { TournamentCoverEditor } from "@/components/public/tournament-cover-editor";
+import { isTenantAdmin } from "@/lib/auth";
+import { coverPosition } from "@/lib/tournament-cover";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -56,7 +59,7 @@ export default async function TournamentHomePage({
 
   const base = `/${tournament.slug}`;
 
-  const [{ data: teams }, { data: matches }, { data: tenant }] = await Promise.all([
+  const [{ data: teams }, { data: matches }, { data: tenant }, { data: auth }] = await Promise.all([
     supabase
       .from("teams")
       .select("*")
@@ -66,10 +69,13 @@ export default async function TournamentHomePage({
     supabase.from("matches").select("*").eq("tournament_id", tournament.id),
     supabase
       .from("public_tenants")
-      .select("id, name, primary_color")
+      .select("id, name, slug, primary_color")
       .eq("id", tournament.tenant_id)
       .maybeSingle(),
+    supabase.auth.getUser(),
   ]);
+
+  const canEdit = auth.user && tenant && await isTenantAdmin(supabase, tournament.tenant_id, auth.user.id, tournament.id);
 
   const approvedTeams: TeamRow[] = teams ?? [];
   const teamById = new Map(approvedTeams.map((team) => [team.id, team]));
@@ -198,9 +204,10 @@ export default async function TournamentHomePage({
             <img
               src={tournament.banner_url}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-40"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: coverPosition(tournament.banner_url) }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-slate-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/40" />
           </>
         ) : (
           <>
@@ -217,6 +224,9 @@ export default async function TournamentHomePage({
           <div className="competition-intro grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-8">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
+                {canEdit && tenant && (
+                  <TournamentCoverEditor slug={tenant.slug} id={tournament.id} current={tournament.banner_url} />
+                )}
                 {registration && !open ? <Badge variant="dark">Registration full</Badge> : <TournamentStatusBadge status={tournament.status} />}
                 <Badge variant="dark">{TOURNAMENT_FORMATS[tournament.format]}</Badge>
                 {live.length ? (
